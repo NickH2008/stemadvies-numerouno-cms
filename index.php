@@ -1,0 +1,31 @@
+<?php
+
+
+ini_set('display_errors', 1); ini_set('display_startup_errors', 1); error_reporting(E_ALL);
+
+require_once __DIR__ . '/autoloader.php';
+require_once __DIR__ . '/Router.php';
+
+$composerAutoload = __DIR__ . '/vendor/autoload.php';
+if (file_exists($composerAutoload)) {
+    require_once $composerAutoload;
+}
+
+session_start();
+
+$router = new Router();
+
+foreach (glob(__DIR__ . '/controllers/*.php') as $file) {
+    $className = pathinfo($file, PATHINFO_FILENAME);
+    if ($className === 'DatabaseController') continue;
+
+    $fullClass = 'controllers\\' . $className;
+    new $fullClass($router);
+}
+foreach (glob(__DIR__ . '/adminControllers/*.php') as $file) {
+    $className = pathinfo($file, PATHINFO_FILENAME);
+    $fullClass = 'adminControllers\\' . $className;
+    new $fullClass($router);
+}
+
+$router->dispatch();
