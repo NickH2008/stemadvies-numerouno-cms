@@ -15,6 +15,12 @@ spl_autoload_register(function ($class) {
         __DIR__ . '/controllers_admin/',
         __DIR__. '/services_admin/',
         __DIR__. '/repositories_admin/',
+
+
+        //      ==========  ADMIN =============
+        __DIR__ . '/controllers_parties/',
+        __DIR__. '/services_parties/',
+        __DIR__. '/repositories_parties/',
     ];
 
     foreach ($paths as $path) {
