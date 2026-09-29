@@ -1,0 +1,45 @@
+:root {
+    /* ===== Backgrounds ===== */
+    --bg-page: #0b0d1a;          /* Outermost page background */
+    --bg-surface: #171829;       /* Cards, header, active tab, "Geen mening" button */
+    --bg-surface-alt: #1c1f38;   /* Secondary panels, tab switcher track */
+    --bg-neutral: #1f2035;       /* "Geen mening" option on the how-it-works page */
+    --bg-logo: #222222;          /* Logo icon background */
+
+    /* ===== Text ===== */
+    --text-primary: #ebeaf7;     /* Headings, main text */
+    --text-secondary: #7a7aa8;   /* Descriptions, "Geen mening" label */
+    --text-muted: #55557a;       /* Privacy note, copyright */
+    --white: #ffffff;            /* Text on red button, party logo circle background */
+
+    /* ===== Accent (red) ===== */
+    --accent: #e53935;                          /* Primary button, progress bar, "Beste match" text */
+    --accent-hover: #f0483f;                    /* Primary button hover */
+    --accent-soft: rgba(229, 57, 53, 0.15);     /* Tag background (WONEN / Beste match) */
+    --accent-border: rgba(229, 57, 53, 0.5);    /* Best-match card border */
+    --accent-glow: rgba(229, 57, 53, 0.25);     /* Best-match card glow */
+    --accent-quadrant: rgba(229, 57, 53, 0.08); /* Compass top-right quadrant tint */
+
+    /* ===== Answers: Eens / Geen mening / Oneens ===== */
+    --agree: #22c55e;            /* "Eens" icon and text */
+    --agree-bg: #182a2e;         /* "Eens" option, how-it-works page */
+    --agree-bg-deep: #111c22;    /* "Eens" button, question page */
+
+    --neutral: #94a3b8;          /* "Geen mening" icon */
+
+    --disagree: #ff6b6b;         /* "Oneens" icon and text */
+    --disagree-bg: #2d1a2a;      /* "Oneens" option, how-it-works page */
+    --disagree-bg-deep: #1b1220; /* "Oneens" button, question page */
+
+    /* ===== Borders / Lines ===== */
+    --border: #262842;           /* Dividers, card outlines, progress track, compass rings */
+    --compass-axis: #33355a;     /* Compass crosshair axes */
+    --blue-quadrant: rgba(59, 90, 200, 0.10);   /* Compass bottom-left quadrant tint */
+
+    /* ===== Shadow & Radius ===== */
+    --shadow-card: 0 30px 80px rgba(0, 0, 0, 0.45);
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-pill: 999px;
+}

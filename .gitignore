@@ -10,7 +10,7 @@
 *.userosscache
 *.sln.docstates
 *.env
-config/db_config.php
+#config/db_config.php
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
