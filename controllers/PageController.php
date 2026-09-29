@@ -1,6 +1,6 @@
 <?php
 namespace controllers;
-class HomeController
+class PageController
 {
 
 
@@ -8,11 +8,14 @@ class HomeController
     {
 
         $router->get('/', [$this, 'index']);
+        $router->get('/home', [$this, 'index']);
 
     }
 
     public function index()
     {
+        $partiesController = new PartiesController();
+        $parties = $partiesController->getAllParties();
         include __DIR__ . '/../public/home.php';
     }
 
