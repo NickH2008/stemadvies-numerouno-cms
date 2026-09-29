@@ -1,8 +1,9 @@
 <?php
+$env = parse_ini_file(__DIR__ . '/../.env');
 
 return [
-    'servername' => getenv('DB_HOST') ?: 'localhost',
-    'username'   => getenv('DB_USER') ?: 'root',
-    'password'   => getenv('DB_PASS') ?: '1234',
-    'dbname'     => getenv('DB_NAME') ?: 'cleanstone',
+    'servername' => $env['DB_HOST'],
+    'username'   => $env['DB_USER'],
+    'password'   => $env['DB_PASS'],
+    'dbname'     => $env['DB_NAME'],
 ];
