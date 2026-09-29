@@ -12,9 +12,9 @@ spl_autoload_register(function ($class) {
 
 
 //      ==========  ADMIN =============
-        __DIR__ . '/adminControllers/',
-        __DIR__. '/adminServices/',
-        __DIR__. '/adminRepositories/',
+        __DIR__ . '/controllers_admin/',
+        __DIR__. '/services_admin/',
+        __DIR__. '/repositories_admin/',
     ];
 
     foreach ($paths as $path) {
