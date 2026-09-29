@@ -22,9 +22,9 @@ foreach (glob(__DIR__ . '/controllers/*.php') as $file) {
     $fullClass = 'controllers\\' . $className;
     new $fullClass($router);
 }
-foreach (glob(__DIR__ . '/controllers-admin/*.php') as $file) {
+foreach (glob(__DIR__ . '/controllers_admin/*.php') as $file) {
     $className = pathinfo($file, PATHINFO_FILENAME);
-    $fullClass = 'controllers-admin\\' . $className;
+    $fullClass = 'controllers_admin\\' . $className;
     new $fullClass($router);
 }
 
