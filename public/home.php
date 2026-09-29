@@ -15,5 +15,16 @@
 <?php else: ?>
     <p>No parties found.</p>
 <?php endif; ?>
+
+<h1>statements</h1>
+<?php if (isset($Statements) && !empty($Statements)): ?>
+    <ul>
+        <?php foreach ($Statements as $statement): ?>
+            <li><?php echo htmlspecialchars($statement['text']); ?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php else: ?>
+    <p>No statements found.</p>
+<?php endif; ?>
 </body>
 </html>

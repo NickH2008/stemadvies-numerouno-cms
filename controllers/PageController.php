@@ -16,6 +16,8 @@ class PageController
     {
         $partiesController = new PartiesController();
         $parties = $partiesController->getAllParties();
+        $StatementController = new StatementController();
+        $Statements = $StatementController->getAllStatements();
         include __DIR__ . '/../public/home.php';
     }
 
