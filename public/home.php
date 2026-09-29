@@ -26,5 +26,16 @@
 <?php else: ?>
     <p>No statements found.</p>
 <?php endif; ?>
+
+<h1>Categories</h1>
+<?php if (isset($Categories) && !empty($Categories)): ?>
+    <ul>
+        <?php foreach ($Categories as $category): ?>
+            <li><?php echo htmlspecialchars($category['name']); ?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php else: ?>
+    <p>No category found.</p>
+<?php endif; ?>
 </body>
 </html>

@@ -18,6 +18,8 @@ class PageController
         $parties = $partiesController->getAllParties();
         $StatementController = new StatementController();
         $Statements = $StatementController->getAllStatements();
+        $CategoriesController = new CategoriesController();
+        $Categories = $CategoriesController->getAllCategories();
         include __DIR__ . '/../public/home.php';
     }
 
