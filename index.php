@@ -26,10 +26,14 @@ foreach ($groups as $group) {
         new $fullClass($router);
     }
 }
-foreach (glob(__DIR__ . '/controllers_admin/*.php') as $file) {
-    $className = pathinfo($file, PATHINFO_FILENAME);
-    $fullClass = 'controllers_admin\\' . $className;
-    new $fullClass($router);
+foreach (['controllers_admin', 'controllers_parties'] as $folder) {
+    foreach (glob(__DIR__ . "/{$folder}/*.php") as $file) {
+        $className = pathinfo($file, PATHINFO_FILENAME);
+        if (str_ends_with($className, 'DatabaseController')) continue;
+
+        $fullClass = "{$folder}\\{$className}";
+        new $fullClass($router);
+    }
 }
 
 $router->dispatch();

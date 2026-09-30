@@ -35,7 +35,7 @@ class DatabaseController
         } catch (PDOException $e) {
 
             file_put_contents(__DIR__ . '/../debug.log', '[' . date('Y-m-d H:i:s') . '] SQL ERROR: ' . $e->getMessage() . ' | Query: ' . $query . ' | Params: ' . print_r($params, true) . PHP_EOL, FILE_APPEND);
-            return false;
+            return [];
         }
     }
 
