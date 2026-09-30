@@ -83,7 +83,7 @@ class Router
         if (str_starts_with($uri, '/admin')) {
             $errorPage = __DIR__ . '/admin/admin404.php';
         } else {
-            $errorPage = __DIR__ . '/public/404.php';
+            $errorPage = __DIR__ . '/parties/404.php';
         }
 
         if (file_exists($errorPage)) {

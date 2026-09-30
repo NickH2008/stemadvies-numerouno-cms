@@ -4,7 +4,7 @@ use controllers\CategoriesController;
 use controllers\PartiesController;
 use controllers\StatementController;
 
-class ExplainPageController
+class GraphicPageController
 {
 
 
@@ -12,13 +12,13 @@ class ExplainPageController
     {
 
 
-        $router->get('/Uitleg', [$this, 'index']);
+        $router->get('/Grafieken', [$this, 'index']);
 
     }
 
     public function index()
     {
-        include __DIR__ . '/../../public/home.php';
+        include __DIR__ . '/../../parties/home.php';
     }
 
 
