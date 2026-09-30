@@ -7,6 +7,13 @@
         const apiUrl = '/admin/api/parties';
         let editingCard = null;
 
+        function partyLogoUrl(path) {
+            const logoPath = (path || '').trim();
+            if (!logoPath) return '';
+            if (/^(?:https?:)?\/\//i.test(logoPath) || logoPath.startsWith('/')) return logoPath;
+            return `/admin/${logoPath.replace(/^(?:\.\/)+/, '')}`;
+        }
+
         async function requestParty(url, method, payload) {
             const response = await fetch(url, {
                 method,
@@ -45,7 +52,7 @@
             const logo = card.querySelector('.party-logo');
             if (party.logo_path) {
                 const image = document.createElement('img');
-                image.src = party.logo_path;
+                image.src = partyLogoUrl(party.logo_path);
                 image.alt = '';
                 logo.replaceChildren(image);
             } else {
@@ -94,7 +101,7 @@
             logo.className = 'party-logo';
             if (party.logo_path) {
                 const image = document.createElement('img');
-                image.src = party.logo_path;
+                image.src = partyLogoUrl(party.logo_path);
                 image.alt = '';
                 logo.append(image);
             } else {
