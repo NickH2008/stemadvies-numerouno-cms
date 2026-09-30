@@ -14,4 +14,8 @@ class StatementsService
     {
         return $this->statementsRepository->getAllStatements();
     }
+    public function getAllStatementsWithCategory()
+    {
+        return $this->statementsRepository->getAllStatementsWithCategory();
+    }
 }
