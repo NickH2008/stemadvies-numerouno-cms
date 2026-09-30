@@ -4,7 +4,7 @@ $sb_logo_path = '/admin/assets/logo.png';
 $sb_logout = '/login.php';
 
 $sb_items = [
-    'Dashboard' => ['/', 'grid'],
+    'Dashboard' => ['/admin/admin-dashboard', 'grid'],
     'Partijen' => ['/admin/partijen', 'flag'],
     'Stellingen' => ['/admin/stellingen', 'list'],
     'Standpunten' => ['/admin/standpunten', 'spark'],

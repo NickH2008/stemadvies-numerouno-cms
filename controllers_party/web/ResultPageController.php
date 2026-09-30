@@ -4,21 +4,20 @@ use controllers\CategoriesController;
 use controllers\PartiesController;
 use controllers\StatementController;
 
-class AnswerPageController
+class ResultPageController
 {
 
 
     public function __construct($router)
     {
 
-
-        $router->get('/Antwoorden', [$this, 'index']);
+        $router->get('/Resultaten', [$this, 'index']);
 
     }
 
     public function index()
     {
-        include __DIR__ . '/../../public/home.php';
+        include __DIR__ . '/../../parties/home.php';
     }
 
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Partijen | Stemadvies</title>
-    <link rel="stylesheet" href="/public/css/main.css">
+    <link rel="stylesheet" href="/parties/css/main.css">
     <link rel="stylesheet" href="/admin/css/partijen.css">
 </head>
 <body class="parties-view">

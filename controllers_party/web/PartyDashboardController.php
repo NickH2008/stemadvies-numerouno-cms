@@ -1,6 +1,6 @@
 <?php
 
-namespace controllers_parties;
+namespace controllers\web;
 
 use services\AuthService;
 
