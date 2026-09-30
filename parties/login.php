@@ -16,7 +16,7 @@
         <p><?php echo htmlspecialchars($error); ?></p>
     <?php endif; ?>
 
-    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken); ?>">
+    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8'); ?>">
     <div>
         <label for="username">Username:</label>
         <input type="text" name="username" id="username" value="<?php echo htmlspecialchars($username ?? ''); ?>" required>

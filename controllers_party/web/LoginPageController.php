@@ -70,7 +70,7 @@ class LoginPageController
 
     private function redirectByRole(string $role): void
     {
-        header('Location: ' . ($role === 'super_admin' ? '/admin' : '/partij'));
+        header('Location: ' . ($role === 'super_admin' ? '/admin/admin-dashboard' : '/partij'));
         exit;
     }
 
