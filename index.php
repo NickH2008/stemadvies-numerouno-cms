@@ -26,6 +26,7 @@ foreach ($groups as $group) {
         new $fullClass($router);
     }
 }
+
 foreach (['controllers_admin', 'controllers_parties'] as $folder) {
     foreach (glob(__DIR__ . "/{$folder}/*.php") as $file) {
         $className = pathinfo($file, PATHINFO_FILENAME);
@@ -34,23 +35,24 @@ foreach (['controllers_admin', 'controllers_parties'] as $folder) {
         $fullClass = "{$folder}\\{$className}";
         new $fullClass($router);
     }
-    foreach ($groups as $group) {
-        foreach (glob(__DIR__ . "/controllers_admin/{$group}/*.php") as $file) {
-            $className = pathinfo($file, PATHINFO_FILENAME);
-            if ($className === 'DatabaseController') continue;
+}
 
-            $fullClass = "controllers_admin\\{$group}\\{$className}";
-            new $fullClass($router);
-        }
+foreach ($groups as $group) {
+    foreach (glob(__DIR__ . "/controllers_admin/{$group}/*.php") as $file) {
+        $className = pathinfo($file, PATHINFO_FILENAME);
+        if ($className === 'AdminDatabaseController') continue;
+
+        $fullClass = "controllers_admin\\{$group}\\{$className}";
+        new $fullClass($router);
     }
-    foreach ($groups as $group) {
-        foreach (glob(__DIR__ . "/controllers_parties/{$group}/*.php") as $file) {
-            $className = pathinfo($file, PATHINFO_FILENAME);
-            if ($className === 'DatabaseController') continue;
+}
+foreach ($groups as $group) {
+    foreach (glob(__DIR__ . "/controllers_parties/{$group}/*.php") as $file) {
+        $className = pathinfo($file, PATHINFO_FILENAME);
+        if ($className === 'PartiesDatabaseController') continue;
 
-            $fullClass = "controllers_parties\\{$group}\\{$className}";
-            new $fullClass($router);
-        }
+        $fullClass = "controllers_parties\\{$group}\\{$className}";
+        new $fullClass($router);
     }
 }
 
