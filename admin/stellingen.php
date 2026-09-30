@@ -15,18 +15,26 @@
     <h1>Stellingen</h1>
     <h2>Beheer de politieke stellingen</h2>
 
+</div>
+
+<div class="stellingen-header2">
+    <input type="text" placeholder="Search..">
     <div class="stellingen-button">
         <button id="stelling-toevoegen">+ Toevoegen</button>
     </div>
 </div>
 
-<div class="stellingen-header2">
-    <input type="text" placeholder="Search..">
-    <p>'' actief</p>
-</div>
-
 <div class="stellingen-box">
-
+    <?php if (!empty($statements)): ?>
+        <?php foreach ($statements as $statement): ?>
+            <div class="stelling">
+                <span class="stelling-categorie"><?php echo htmlspecialchars($statement['category_name']); ?></span>
+                <p class="stelling-tekst"><?php echo htmlspecialchars($statement['text']); ?></p>
+            </div>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>Geen stellingen gevonden.</p>
+    <?php endif; ?>
 </div>
 
 </body>
