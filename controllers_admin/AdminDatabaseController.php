@@ -31,7 +31,7 @@ class AdminDatabaseController
         if (
             empty($user['id']) ||
             empty($user['role']) ||
-            $user['role'] !== 'admin'
+            $user['role'] !== 'super_admin'
         ) {
             http_response_code(403);
             echo json_encode([

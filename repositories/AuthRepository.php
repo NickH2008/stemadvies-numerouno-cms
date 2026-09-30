@@ -1,0 +1,33 @@
+<?php
+
+namespace repositories;
+
+use controllers\DatabaseController;
+
+class AuthRepository
+{
+    private DatabaseController $DB;
+
+    public function __construct()
+    {
+        $this->DB = new DatabaseController();
+    }
+
+    public function findByUsername(string $username): ?array
+    {
+        $query = "SELECT u.id, u.username, u.password_hash, u.is_active, u.party_id, r.name AS role
+                  FROM users u
+                  JOIN roles r ON r.id = u.role_id
+                  WHERE u.username = :username
+                  LIMIT 1";
+        $result = $this->DB->read($query, ['username' => $username]);
+        return $result[0] ?? null;
+    }
+
+    public function updateLastLogin(int $id): bool
+    {
+        $query = "UPDATE users SET last_login_at = CURRENT_TIMESTAMP WHERE id = :id";
+        return $this->DB->save($query, ['id' => $id]);
+    }
+
+}
