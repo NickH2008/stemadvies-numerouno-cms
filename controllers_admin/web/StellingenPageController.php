@@ -10,7 +10,7 @@ class StellingenPageController
     public function __construct($router)
     {
 
-        $router->get('/stellingen', [$this, 'index']);
+        $router->get('/admin/stellingen', [$this, 'index']);
 
 
     }

@@ -20,6 +20,5 @@ class AdminPageController
         $this->authService->requireRole('super_admin');
 
         $username = $_SESSION['user']['username'];
-        include __DIR__ . '/../admin/Home_admin.php';
     }
 }

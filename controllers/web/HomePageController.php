@@ -28,7 +28,7 @@ class HomePageController
         $parties = $this->partiesService->getAllParties();
         $statements = $this->statementsService->getAllStatements();
         $categories = $this->categoriesService->getAllCategories();
-        include __DIR__ . '/../../public/home.php';
+        include __DIR__ . '/../../admin/admin-dashboard.php';
     }
 
 

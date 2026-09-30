@@ -6,9 +6,9 @@ $sb_logout = '/login.php';
 $sb_items = [
     'Dashboard' => ['/', 'grid'],
     'Partijen' => ['/admin/partijen', 'flag'],
-    'Stellingen' => ['stellingen', 'list'],
-    'Standpunten' => ['standpunten', 'spark'],
-    'Toegang' => ['toegang', 'key'],
+    'Stellingen' => ['/admin/stellingen', 'list'],
+    'Standpunten' => ['/admin/standpunten', 'spark'],
+    'Toegang' => ['/admin/toegang', 'key'],
 ];
 
 $sb_current = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
