@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Partijen | Stemadvies</title>
+    <link rel="stylesheet" href="/public/css/main.css">
+    <link rel="stylesheet" href="/admin/css/partijen.css">
+</head>
+<body class="parties-view">
+    <?php require __DIR__ . '/../component_admin/sidebar.php'; ?>
+
+    <main class="parties-page">
+        <header class="page-heading">
+            <div>
+                <h1>Partijen</h1>
+                <p>Beheer de deelnemende politieke partijen</p>
+            </div>
+            <button class="button button-primary" type="button" id="add-party">
+                <span aria-hidden="true">+</span> Toevoegen
+            </button>
+        </header>
+
+        <section aria-label="Partijen">
+            <div class="toolbar">
+                <label class="search-box">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input class="search-input" id="party-search" type="search" placeholder="Zoek een partij..." autocomplete="off" aria-label="Zoek een partij">
+                </label>
+                <span class="party-count" id="party-count" aria-live="polite"></span>
+            </div>
+
+            <div class="party-grid" id="party-grid">
+                <?php foreach (($parties ?? []) as $party): ?>
+                    <?php
+                    $name = (string) ($party['name'] ?? '');
+                    $shortName = (string) ($party['short_name'] ?? $name);
+                    $website = trim((string) ($party['website'] ?? ''));
+                    $websiteLabel = preg_replace('/^https?:\/\//i', '', $website);
+                    $websiteHref = $website === '' ? '' : (preg_match('/^https?:\/\//i', $website) ? $website : 'https://' . $website);
+                    $logoPath = trim((string) ($party['logo_path'] ?? ''));
+                    ?>
+                    <article class="party-card" data-party-id="<?= (int) ($party['id'] ?? 0) ?>" data-name="<?= htmlspecialchars(strtolower($name), ENT_QUOTES, 'UTF-8') ?>" data-website="<?= htmlspecialchars($websiteLabel, ENT_QUOTES, 'UTF-8') ?>" data-short-name="<?= htmlspecialchars($shortName, ENT_QUOTES, 'UTF-8') ?>" data-logo-path="<?= htmlspecialchars($logoPath, ENT_QUOTES, 'UTF-8') ?>" data-is-active="<?= (int) ($party['is_active'] ?? 1) ?>" data-sort-order="<?= (int) ($party['sort_order'] ?? 0) ?>">
+                        <div class="party-logo">
+                            <?php if ($logoPath !== ''): ?>
+                                <img src="<?= htmlspecialchars($logoPath, ENT_QUOTES, 'UTF-8') ?>" alt="">
+                            <?php else: ?>
+                                <?= htmlspecialchars($shortName, ENT_QUOTES, 'UTF-8') ?>
+                            <?php endif; ?>
+                        </div>
+                        <div class="party-info">
+                            <h2 class="party-name"><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></h2>
+                            <?php if ($websiteHref !== ''): ?>
+                                <a class="party-website" href="<?= htmlspecialchars($websiteHref, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($websiteLabel, ENT_QUOTES, 'UTF-8') ?></a>
+                            <?php else: ?>
+                                <span class="party-website">Geen website</span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="party-actions">
+                            <button class="action-button action-edit" type="button" data-edit>Bewerk</button>
+                            <button class="action-button action-delete" type="button" data-delete>Wis</button>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+            <p class="empty-state" id="empty-state">Geen partijen gevonden.</p>
+        </section>
+    </main>
+
+    <dialog id="party-dialog" aria-labelledby="dialog-title">
+        <form class="dialog-content" id="party-form">
+            <div class="dialog-heading">
+                <h2 id="dialog-title">Partij toevoegen</h2>
+                <button class="close-dialog" type="button" aria-label="Sluiten" data-close>&times;</button>
+            </div>
+            <label class="field">Partijnaam<input name="name" required maxlength="100" placeholder="Bijvoorbeeld: D66"></label>
+            <label class="field">Afkorting<input name="short" required maxlength="20" placeholder="Bijvoorbeeld: D66"></label>
+            <label class="field">Website<input name="website" type="text" maxlength="255" placeholder="www.partij.nl"></label>
+            <div class="dialog-actions">
+                <button class="button button-secondary" type="button" data-close>Annuleren</button>
+                <button class="button button-primary" type="submit">Opslaan</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/admin/js/Partijen.js"></script>
+</body>
+</html>

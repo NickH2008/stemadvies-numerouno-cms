@@ -1,5 +1,7 @@
 <?php
+
 namespace controllers\web;
+
 use controllers\CategoriesController;
 use controllers\PartiesController;
 use controllers\StatementController;
@@ -12,14 +14,18 @@ class PartyPageController
     {
 
 
-        $router->get('/Partij_Match', [$this, 'index']);
-
+        $router->get('/Partijen', [$this, 'partijen']);
     }
 
-    public function index()
+    public function partijen()
     {
-        include __DIR__ . '/../../public/home.php';
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
+        $parties = (new \services\PartiesService())->getAllParties();
+        $parties = is_array($parties) ? $parties : [];
+        include __DIR__ . '/../../admin/partijen.php';
     }
-
-
 }
+    
