@@ -11,23 +11,32 @@
 </head>
 <body>
 <?php include __DIR__ . '/../component_admin/sidebar.php'; ?>
-<div class="stellingen-header">
-    <h1>Stellingen</h1>
-    <h2>Beheer de politieke stellingen</h2>
 
-    <div class="stellingen-button">
-        <button id="stelling-toevoegen">+ Toevoegen</button>
+<main class="parties-page">
+    <header class="page-heading">
+        <div>
+            <h1>Stellingen</h1>
+            <p>Beheer de politieke stellingen</p>
+        </div>
+        <button class="add-party-button" type="button" id="add-party">
+            <span aria-hidden="true">+</span> Toevoegen
+        </button>
+    </header>
+
+    <div class="toolbar">
+        <label class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-4-4"/>
+            </svg>
+            <input class="search-input" id="party-search" type="search" placeholder="Zoek een partij..."
+                   autocomplete="off" aria-label="Zoek een partij">
+        </label>
     </div>
-</div>
 
-<div class="stellingen-header2">
-    <input type="text" placeholder="Search..">
-    <p>'' actief</p>
-</div>
+</main>
 
-<div class="stellingen-box">
-
-</div>
 
 </body>
 </html>
