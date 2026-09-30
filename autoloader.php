@@ -5,6 +5,8 @@ spl_autoload_register(function ($class) {
 
     $paths = [
         __DIR__ . '/controllers/',
+        __DIR__ . '/controllers/web/',
+        __DIR__ . '/controllers/api/',
         __DIR__ . '/services/',
         __DIR__ . '/public/',
         __DIR__ . '/component/',
@@ -17,7 +19,7 @@ spl_autoload_register(function ($class) {
         __DIR__. '/repositories_admin/',
 
 
-        //      ==========  ADMIN =============
+//      ==========  Parties =============
         __DIR__ . '/controllers_parties/',
         __DIR__. '/services_parties/',
         __DIR__. '/repositories_parties/',

@@ -15,12 +15,16 @@ session_start();
 
 $router = new Router();
 
-foreach (glob(__DIR__ . '/controllers/*.php') as $file) {
-    $className = pathinfo($file, PATHINFO_FILENAME);
-    if ($className === 'DatabaseController') continue;
+$groups = ['web', 'api'];
 
-    $fullClass = 'controllers\\' . $className;
-    new $fullClass($router);
+foreach ($groups as $group) {
+    foreach (glob(__DIR__ . "/controllers/{$group}/*.php") as $file) {
+        $className = pathinfo($file, PATHINFO_FILENAME);
+        if ($className === 'DatabaseController') continue;
+
+        $fullClass = "controllers\\{$group}\\{$className}";
+        new $fullClass($router);
+    }
 }
 foreach (glob(__DIR__ . '/controllers_admin/*.php') as $file) {
     $className = pathinfo($file, PATHINFO_FILENAME);
