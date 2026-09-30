@@ -15,12 +15,16 @@ spl_autoload_register(function ($class) {
 
 //      ==========  ADMIN =============
         __DIR__ . '/controllers_admin/',
+        __DIR__ . '/controllers_admin/web/',
+        __DIR__ . '/controllers_admin/api/',
         __DIR__. '/services_admin/',
         __DIR__. '/repositories_admin/',
 
 
 //      ==========  Parties =============
         __DIR__ . '/controllers_parties/',
+        __DIR__ . '/controllers_parties/web/',
+        __DIR__ . '/controllers_parties/api/',
         __DIR__. '/services_parties/',
         __DIR__. '/repositories_parties/',
     ];
