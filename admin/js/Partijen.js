@@ -78,10 +78,16 @@
             editingCard = card;
             form.reset();
             document.querySelector('#dialog-title').textContent = card ? 'Partij bewerken' : 'Partij toevoegen';
+            document.querySelector('#dialog-description').textContent = card
+                ? 'Pas de gegevens van deze partij aan.'
+                : 'Voeg een partij toe aan de beheeromgeving.';
+            document.querySelector('#save-party').textContent = card ? 'Wijzigingen opslaan' : 'Partij aanmaken';
             if (card) {
                 form.elements.name.value = card.querySelector('.party-name').textContent;
                 form.elements.short.value = card.dataset.shortName;
                 form.elements.website.value = card.dataset.website;
+                form.elements.logo_path.value = card.dataset.logoPath || '';
+                form.elements.is_active.checked = card.dataset.isActive !== '0';
             }
             dialog.showModal();
             form.elements.name.focus();
@@ -155,8 +161,8 @@
                 name: form.elements.name.value.trim(),
                 short_name: form.elements.short.value.trim(),
                 website: form.elements.website.value.trim().replace(/^https?:\/\//i, '').replace(/\/$/, ''),
-                logo_path: editingCard?.dataset.logoPath || '',
-                is_active: editingCard?.dataset.isActive || 1,
+                logo_path: form.elements.logo_path.value.trim(),
+                is_active: form.elements.is_active.checked ? 1 : 0,
                 sort_order: editingCard?.dataset.sortOrder || 0,
             };
 

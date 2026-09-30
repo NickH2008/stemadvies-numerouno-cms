@@ -71,15 +71,27 @@
     <dialog id="party-dialog" aria-labelledby="dialog-title">
         <form class="dialog-content" id="party-form">
             <div class="dialog-heading">
-                <h2 id="dialog-title">Partij toevoegen</h2>
+                <div>
+                    <h2 id="dialog-title">Partij toevoegen</h2>
+                    <p id="dialog-description">Voeg een partij toe aan de beheeromgeving.</p>
+                </div>
                 <button class="close-dialog" type="button" aria-label="Sluiten" data-close>&times;</button>
             </div>
-            <label class="field">Partijnaam<input name="name" required maxlength="100" placeholder="Bijvoorbeeld: D66"></label>
-            <label class="field">Afkorting<input name="short" required maxlength="20" placeholder="Bijvoorbeeld: D66"></label>
-            <label class="field">Website<input name="website" type="text" maxlength="255" placeholder="www.partij.nl"></label>
+            <div class="form-fields">
+                <label class="field">Naam<input name="name" required maxlength="100" placeholder="Bijv. Nieuwe Partij"></label>
+                <div class="field-row">
+                    <label class="field">Afkorting<input name="short" required maxlength="20" placeholder="Bijv. NP"></label>
+                    <label class="field">Website<input name="website" type="text" maxlength="255" placeholder="www.partij.nl"></label>
+                </div>
+                <label class="field">Logo-pad<input name="logo_path" type="text" maxlength="255" placeholder="./assets/partijen/logo.png"></label>
+                <label class="active-field">
+                    <input name="is_active" type="checkbox" checked>
+                    <span><strong>Is actief</strong><small>Deze partij is zichtbaar in de beheeromgeving.</small></span>
+                </label>
+            </div>
             <div class="dialog-actions">
                 <button class="button button-secondary" type="button" data-close>Annuleren</button>
-                <button class="button button-primary" type="submit">Opslaan</button>
+                <button class="button button-primary" id="save-party" type="submit">Partij aanmaken</button>
             </div>
         </form>
     </dialog>
