@@ -17,9 +17,9 @@
 <?php endif; ?>
 
 <h1>statements</h1>
-<?php if (isset($Statements) && !empty($Statements)): ?>
+<?php if (!empty($statements)): ?>
     <ul>
-        <?php foreach ($Statements as $statement): ?>
+        <?php foreach ($statements as $statement): ?>
             <li><?php echo htmlspecialchars($statement['text']); ?></li>
         <?php endforeach; ?>
     </ul>
@@ -28,9 +28,9 @@
 <?php endif; ?>
 
 <h1>Categories</h1>
-<?php if (isset($Categories) && !empty($Categories)): ?>
+<?php if (isset($categories) && !empty($categories)): ?>
     <ul>
-        <?php foreach ($Categories as $category): ?>
+        <?php foreach ($categories as $category): ?>
             <li><?php echo htmlspecialchars($category['name']); ?></li>
         <?php endforeach; ?>
     </ul>
