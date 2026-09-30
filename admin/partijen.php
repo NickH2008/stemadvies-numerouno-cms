@@ -39,11 +39,12 @@
                     $websiteLabel = preg_replace('/^https?:\/\//i', '', $website);
                     $websiteHref = $website === '' ? '' : (preg_match('/^https?:\/\//i', $website) ? $website : 'https://' . $website);
                     $logoPath = trim((string) ($party['logo_path'] ?? ''));
+                    $logoUrl = $logoPath === '' ? '' : '/admin/' . preg_replace('#^(?:\./)+#', '', $logoPath);
                     ?>
                     <article class="party-card" data-party-id="<?= (int) ($party['id'] ?? 0) ?>" data-name="<?= htmlspecialchars(strtolower($name), ENT_QUOTES, 'UTF-8') ?>" data-website="<?= htmlspecialchars($websiteLabel, ENT_QUOTES, 'UTF-8') ?>" data-short-name="<?= htmlspecialchars($shortName, ENT_QUOTES, 'UTF-8') ?>" data-logo-path="<?= htmlspecialchars($logoPath, ENT_QUOTES, 'UTF-8') ?>" data-is-active="<?= (int) ($party['is_active'] ?? 1) ?>" data-sort-order="<?= (int) ($party['sort_order'] ?? 0) ?>">
                         <div class="party-logo">
-                            <?php if ($logoPath !== ''): ?>
-                                <img src="<?= htmlspecialchars($logoPath, ENT_QUOTES, 'UTF-8') ?>" alt="">
+                            <?php if ($logoUrl !== ''): ?>
+                                <img src="<?= htmlspecialchars($logoUrl, ENT_QUOTES, 'UTF-8') ?>" alt="">
                             <?php else: ?>
                                 <?= htmlspecialchars($shortName, ENT_QUOTES, 'UTF-8') ?>
                             <?php endif; ?>
