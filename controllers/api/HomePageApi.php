@@ -20,12 +20,11 @@ class HomePageApi
     public function getAllParties()
     {
         $parties = $this->partiesService->getAllParties();
-
         header('Content-Type: application/json');
         echo json_encode([
             "success" => true,
-            "message" => "Photo uploaded successfully",
-            "data" => "$parties"
+            "message" => "parties retrieved successfully",
+            "data" => $parties
         ]);
 
     }
