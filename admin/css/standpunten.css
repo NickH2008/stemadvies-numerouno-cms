@@ -1,0 +1,96 @@
+body{
+    background: #0D0E1C;
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+}
+
+.parties-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 38px 40px 56px;
+}
+
+
+/*----------------------------- Page-header -----------------------------*/
+
+.add-party-button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background .15s, transform .15s;
+    color: var(--white);
+    background: var(--agree);
+    box-shadow: 0 6px 20px rgba(34,197,94,.15);
+}
+
+.add-party-button:hover {
+    filter: brightness(1.08);
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.page-heading h1 {
+    margin: 0 0 5px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 14px;
+}
+
+.search-box {
+    position: relative;
+    width: min(100%, 390px);
+}
+
+.search-box svg {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    color: var(--text-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 38px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    font: inherit;
+    font-size: 13px;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}

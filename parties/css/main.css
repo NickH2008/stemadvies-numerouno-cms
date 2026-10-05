@@ -234,11 +234,6 @@ body {
     text-overflow: ellipsis;
 }
 
-.sb-user-role {
-    font-size: 12px;
-    color: var(--sb-muted);
-}
-
 .sb-logout {
     color: var(--sb-muted);
     display: grid;

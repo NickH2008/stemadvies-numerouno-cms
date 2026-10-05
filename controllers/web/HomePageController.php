@@ -18,9 +18,15 @@ class HomePageController
         $this->statementsService = new StatementsService();
         $this->categoriesService = new CategoriesService();
 
-        $router->get('/', [$this, 'index']);
+        $router->get('/', [$this, 'redirectToLogin']);
         $router->get('/home', [$this, 'index']);
 
+    }
+
+    public function redirectToLogin(): void
+    {
+        header('Location: /login');
+        exit;
     }
 
     public function index()
@@ -28,7 +34,7 @@ class HomePageController
         $parties = $this->partiesService->getAllParties();
         $statements = $this->statementsService->getAllStatements();
         $categories = $this->categoriesService->getAllCategories();
-        include __DIR__ . '/../../public/home.php';
+        include __DIR__ . '/../../admin/admin-dashboard.php';
     }
 
 

@@ -4,11 +4,11 @@ $sb_logo_path = '/admin/assets/logo.png';
 $sb_logout = '/login.php';
 
 $sb_items = [
-    'Dashboard' => ['/', 'grid'],
+    'Dashboard' => ['/admin/admin-dashboard', 'grid'],
     'Partijen' => ['/admin/partijen', 'flag'],
-    'Stellingen' => ['stellingen', 'list'],
-    'Standpunten' => ['standpunten', 'spark'],
-    'Toegang' => ['toegang', 'key'],
+    'Stellingen' => ['/admin/stellingen', 'list'],
+    'Standpunten' => ['/admin/standpunten', 'spark'],
+    'Toegang' => ['/admin/access', 'key'],
 ];
 
 $sb_current = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
@@ -63,12 +63,8 @@ function sb_icon(string $name): string
         <div class="sb-section">Beheeromgeving</div>
 
         <?php foreach ($sb_items as $label => [$file, $icon]): ?>
-            <a
-                    class="sb-link<?= $sb_current === $file ? ' is-active' : '' ?>"
-                    href="<?= htmlspecialchars($file) ?>"
-                    data-icon="<?= $icon ?>"
-                <?= $sb_current === $file ? 'aria-current="page"' : '' ?>
-            >
+            <a class="sb-link<?= $sb_current === $file ? ' is-active' : '' ?>" href="<?= htmlspecialchars($file) ?>" data-icon="<?= $icon ?>"
+                <?= $sb_current === $file ? 'aria-current="page"' : '' ?>>
                 <?= sb_icon($icon) ?>
                 <span><?= htmlspecialchars($label) ?></span>
             </a>
@@ -80,25 +76,10 @@ function sb_icon(string $name): string
 
         <div class="sb-user-info">
             <div class="sb-user-name">Beheerder</div>
-            <div class="sb-user-role">Uitloggen</div>
         </div>
 
-        <a
-                class="sb-logout"
-                href="/logout.php"
-                aria-label="Uitloggen"
-                title="Uitloggen"
-        >
-            <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-            >
+        <a class="sb-logout" href="/logout" aria-label="Uitloggen" title="Uitloggen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
         </a>

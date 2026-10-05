@@ -4,13 +4,14 @@ spl_autoload_register(function ($class) {
     $className = basename(str_replace('\\', '/', $class));
 
     $paths = [
-        __DIR__ . '/controllers/',
-        __DIR__ . '/controllers/web/',
-        __DIR__ . '/controllers/api/',
+        __DIR__ . '/controllers_party/',
+        __DIR__ . '/controllers_party/web/',
+        __DIR__ . '/controllers_party/api/',
         __DIR__ . '/services/',
-        __DIR__ . '/public/',
+        __DIR__ . '/parties/',
         __DIR__ . '/component/',
         __DIR__ . '/repositories/',
+
 
 
 //      ==========  ADMIN =============

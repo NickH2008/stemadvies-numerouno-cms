@@ -1,12 +1,7 @@
 <?php
+namespace controllers_admin\web;
 
-namespace controllers\web;
-
-use controllers\CategoriesController;
-use controllers\PartiesController;
-use controllers\StatementController;
-
-class PartyPageController
+class PartijenPageController
 {
 
 
@@ -14,7 +9,7 @@ class PartyPageController
     {
 
 
-        $router->get('/Partijen', [$this, 'partijen']);
+        $router->get('/admin/partijen', [$this, 'partijen']);
     }
 
     public function partijen()

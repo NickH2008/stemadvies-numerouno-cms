@@ -5,10 +5,34 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Standpunten</title>
-    <?php include __DIR__ . '/../component_admin/sidebar.php'; ?>
+    <title>Standpunten | Stemadvies</title>
+    <link rel="stylesheet" href="/parties/css/main.css">
+    <link rel="stylesheet" href="/admin/css/standpunten.css">
 </head>
 <body>
+<?php include __DIR__ . '/../component_admin/sidebar.php'; ?>
 
+<main class="parties-page">
+    <header class="page-heading">
+        <div>
+            <h1>Standpunten</h1>
+            <p>Stel per partij en stelling het standpunt in</p>
+        </div>
+        <button class="add-party-button" type="button" id="add-party">
+            Opslaan
+        </button>
+    </header>
+
+    <div class="toolbar">
+        <label class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-4-4"/>
+            </svg>
+            <input class="search-input" id="party-search" type="search" placeholder="Zoek een partij..."
+                   autocomplete="off" aria-label="Zoek een partij">
+        </label>
+    </div>
 </body>
 </html>
