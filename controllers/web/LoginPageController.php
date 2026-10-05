@@ -26,7 +26,7 @@ class LoginPageController
         $error = null;
         $username = '';
         $csrfToken = $this->csrfToken();
-        include __DIR__ . '/../../public/login.php';
+        include __DIR__ . '/../../parties/login.php';
     }
 
     public function login()
@@ -37,7 +37,7 @@ class LoginPageController
         if (!hash_equals($this->csrfToken(), $_POST['csrf_token'] ?? '')) {
             $error = 'Je sessie is verlopen, probeer het opnieuw.';
             $csrfToken = $this->csrfToken();
-            include __DIR__ . '/../../public/login.php';
+            include __DIR__ . '/../../parties/login.php';
             return;
         }
 
@@ -46,7 +46,7 @@ class LoginPageController
         if ($user === null) {
             $error = 'Onjuiste gebruikersnaam of wachtwoord.';
             $csrfToken = $this->csrfToken();
-            include __DIR__ . '/../../public/login.php';
+            include __DIR__ . '/../../parties/login.php';
             return;
         }
 

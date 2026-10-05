@@ -1,34 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inloggen | Stemadvies</title>
+    <link rel="stylesheet" href="/parties/css/main.css">
+    <link rel="stylesheet" href="/parties/css/login.css">
 </head>
-<body>
+<body class="login-page">
+    <main class="login-shell">
+        <a class="login-brand" href="/" aria-label="Stemadvies">
+            <img src="/admin/assets/logo.png" alt="">
+            <span>Stemadvies<small>Beheeromgeving</small></span>
+        </a>
 
-<form action="/login" method="post">
-    <h1>Login</h1>
+        <section class="login-panel" aria-labelledby="login-title">
+            <header class="login-heading">
+                <p class="login-eyebrow">Beheeromgeving</p>
+                <h1 id="login-title">Welkom terug</h1>
+                <p>Log in op je account om verder te gaan.</p>
+            </header>
 
-    <?php if (!empty($error)): ?>
-        <p><?php echo htmlspecialchars($error); ?></p>
-    <?php endif; ?>
+            <?php if (!empty($error)): ?>
+                <p class="login-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
 
-    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-    <div>
-        <label for="username">Username:</label>
-        <input type="text" name="username" id="username" value="<?php echo htmlspecialchars($username ?? ''); ?>" required>
-    </div>
-    <div>
-        <label for="password">Password:</label>
-        <input type="password" name="password" id="password" required>
-    </div>
-    <section>
-        <button type="submit">Login</button>
-    </section>
-</form>
+            <form class="login-form" action="/login" method="post">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                <label for="username">Gebruikersnaam</label>
+                <input type="text" name="username" id="username" value="<?= htmlspecialchars($username ?? '', ENT_QUOTES, 'UTF-8') ?>" autocomplete="username" required autofocus>
 
+                <label for="password">Wachtwoord</label>
+                <input type="password" name="password" id="password" autocomplete="current-password" required>
+
+                <button type="submit">Inloggen</button>
+            </form>
+        </section>
+
+        <p class="login-footer">Stemadvies <span aria-hidden="true">&middot;</span> Beheeromgeving</p>
+    </main>
 </body>
 </html>

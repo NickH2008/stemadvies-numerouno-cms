@@ -1,0 +1,107 @@
+:root {
+    --access-bg: #0d0e1c;
+    --access-surface: #171829;
+    --access-surface-alt: #1c1f32;
+    --access-line: rgba(255, 255, 255, .06);
+    --access-text: #f2f2f8;
+    --access-muted: #8586a4;
+    --access-accent: #ed515a;
+    --access-green: #27c879;
+}
+
+body.access-view {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--access-bg);
+    color: var(--access-text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.access-page { box-sizing: border-box; max-width: 1500px; min-height: 100vh; margin: 0 auto; padding: 32px 38px 48px; }
+.access-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.access-heading h1 { margin: 0 0 5px; color: var(--access-text); font-size: 26px; line-height: 1.2; }
+.access-heading p { margin: 0; color: var(--access-muted); font-size: 13px; }
+.access-add-button { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; padding: 0 13px; border: 0; border-radius: 7px; background: #159454; color: #fff; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; transition: background .15s ease; }
+.access-add-button:hover { background: #1aab61; }
+.access-add-button span { font-size: 19px; line-height: 1; }
+
+.access-notice { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 11px 13px; border: 1px solid rgba(237, 81, 90, .12); border-radius: 8px; background: rgba(237, 81, 90, .07); }
+.notice-icon { display: grid; width: 18px; height: 18px; flex: 0 0 18px; place-items: center; border-radius: 50%; background: rgba(237, 81, 90, .15); color: #f1767c; font-size: 12px; font-weight: 700; }
+.access-notice p { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; color: #c6c6d7; font-size: 11px; }
+.access-notice strong { color: #f3d9db; font-weight: 650; }
+.access-notice span:last-child { color: var(--access-muted); }
+
+.access-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.access-card { min-width: 0; padding: 14px; border: 1px solid var(--access-line); border-radius: 9px; background: var(--access-surface); }
+.access-card-heading { display: flex; min-width: 0; align-items: center; gap: 9px; }
+.access-party-logo { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; background: #f4f4f7; color: #222; font-size: 9px; font-weight: 750; }
+.access-party-logo img { width: 100%; height: 100%; object-fit: contain; }
+.access-party-copy { display: grid; min-width: 0; gap: 3px; }
+.access-party-copy strong { overflow: hidden; color: var(--access-text); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.access-party-copy > span { color: var(--access-muted); font-size: 10px; }
+.account-status { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--access-muted); font-size: 9px; white-space: nowrap; }
+.account-status > span { width: 6px; height: 6px; border-radius: 50%; background: #72738e; }
+.account-status.is-active { color: var(--access-green); }
+.account-status.is-active > span { background: var(--access-green); }
+.account-status.is-disabled { color: #f0787e; }
+.account-status.is-disabled > span { background: var(--access-accent); }
+.account-status.is-pending { color: #d0a55b; }
+.account-status.is-pending > span { background: #d0a55b; }
+
+.access-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.access-detail { display: grid; min-width: 0; gap: 5px; }
+.access-label { color: var(--access-muted); font-size: 9px; }
+.access-value { overflow: hidden; color: #dedee9; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.access-card-footer { display: flex; justify-content: flex-start; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--access-line); }
+.access-reset-button { padding: 0; border: 0; background: none; color: var(--access-accent); font: inherit; font-size: 10px; cursor: pointer; }
+.access-reset-button:hover { color: #ff8186; text-decoration: underline; }
+.access-empty { padding: 30px 12px; color: var(--access-muted); text-align: center; }
+.access-feedback { position: fixed; right: 20px; bottom: 20px; z-index: 200; margin: 0; padding: 11px 15px; border: 1px solid rgba(39, 200, 121, .2); border-radius: 7px; background: #14251f; color: #8ce2b3; font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease; }
+.access-feedback.is-visible { opacity: 1; transform: translateY(0); }
+
+.access-dialog { width: min(460px, calc(100% - 32px)); padding: 0; border: 1px solid var(--access-line); border-radius: 10px; background: var(--access-surface); color: var(--access-text); box-shadow: 0 28px 70px rgba(0,0,0,.48); }
+.access-dialog::backdrop { background: rgba(4,5,12,.76); backdrop-filter: blur(3px); }
+.access-dialog-content { padding: 21px; }
+.access-dialog-heading { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.access-dialog-heading h2 { margin: 0; color: var(--access-text); font-size: 16px; }
+.access-dialog-heading p { margin: 5px 0 0; color: var(--access-muted); font-size: 11px; }
+.dialog-close { width: 28px; height: 28px; flex: 0 0 28px; border: 0; border-radius: 6px; background: transparent; color: var(--access-muted); font-size: 20px; cursor: pointer; }
+.dialog-close:hover { background: var(--access-surface-alt); color: var(--access-text); }
+.access-field { display: block; margin: 12px 0 6px; color: #c6c6d7; font-size: 10px; font-weight: 600; }
+.access-input { box-sizing: border-box; width: 100%; height: 37px; padding: 0 10px; border: 1px solid #292b43; border-radius: 6px; outline: none; background: var(--access-bg); color: var(--access-text); font: inherit; font-size: 11px; }
+.access-input:focus { border-color: var(--access-accent); box-shadow: 0 0 0 3px rgba(237,81,90,.12); }
+.password-control { display: flex; gap: 7px; }
+.password-control .access-input { min-width: 0; }
+.password-generate { flex: 0 0 auto; padding: 0 10px; border: 1px solid #30324a; border-radius: 6px; background: var(--access-surface-alt); color: #c8c8da; font: inherit; font-size: 10px; cursor: pointer; }
+.password-generate:hover { color: var(--access-text); }
+.password-hint { margin: 6px 0 16px; color: var(--access-muted); font-size: 9px; line-height: 1.5; }
+.access-toggle { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.access-toggle input { width: 14px; height: 14px; flex: 0 0 14px; margin: 1px 0 0; accent-color: var(--access-green); }
+.access-toggle span { display: grid; gap: 3px; }
+.access-toggle strong { color: #e3e3ed; font-size: 10px; font-weight: 600; }
+.access-toggle small { color: var(--access-muted); font-size: 9px; }
+.access-form-error { margin: 14px 0 0; color: #ff858a; font-size: 11px; }
+.access-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.dialog-cancel, .dialog-save { min-height: 34px; padding: 0 12px; border: 0; border-radius: 6px; font: inherit; font-size: 10px; font-weight: 600; cursor: pointer; }
+.dialog-cancel { background: var(--access-surface-alt); color: #c4c4d5; }
+.dialog-save { background: #159454; color: #fff; }
+.dialog-save:hover { background: #1aab61; }
+.dialog-save:disabled { opacity: .6; cursor: wait; }
+.party-create-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.party-active-toggle { margin-top: 16px; }
+
+@media (max-width: 900px) { .access-page { padding: 28px 24px 40px; } }
+@media (max-width: 700px) {
+    .access-page { min-height: auto; padding: 25px 16px 36px; }
+    .access-heading { align-items: flex-start; }
+    .access-heading h1 { font-size: 23px; }
+    .access-heading p { font-size: 12px; }
+    .access-add-button { min-height: 35px; padding: 0 10px; font-size: 10px; }
+    .access-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 390px) {
+    .access-notice p { display: grid; }
+    .access-details { gap: 7px; }
+    .account-status { font-size: 8px; }
+    .party-create-row { grid-template-columns: 1fr; gap: 0; }
+}
