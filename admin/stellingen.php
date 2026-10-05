@@ -13,6 +13,7 @@
 <?php include __DIR__ . '/../component_admin/sidebar.php'; ?>
 
 <main class="parties-page">
+    <div>
     <header class="page-heading">
         <div>
             <h1>Stellingen</h1>

@@ -8,7 +8,7 @@ $sb_items = [
     'Partijen' => ['/admin/partijen', 'flag'],
     'Stellingen' => ['/admin/stellingen', 'list'],
     'Standpunten' => ['/admin/standpunten', 'spark'],
-    'Toegang' => ['/admin/toegang', 'key'],
+    'Toegang' => ['/admin/acces', 'key'],
 ];
 
 $sb_current = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
