@@ -11,7 +11,7 @@ class ToegangPageController
     public function __construct($router)
     {
         $this->accessRepository = new AdminAccessRepository();
-        $router->get('/admin/toegang', [$this, 'index']);
+        $router->get('/admin/access', [$this, 'index']);
     }
 
     public function index(): void
@@ -22,6 +22,6 @@ class ToegangPageController
         }
 
         $accounts = $this->accessRepository->getAll();
-        include __DIR__ . '/../../admin/toegang.php';
+        include __DIR__ . '/../../admin/access.php';
     }
 }
