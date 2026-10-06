@@ -1,8 +1,7 @@
 <?php
 namespace controllers\api;
 
-use services\PartiesService;
-class ResultPageApi
+class GraphicPageApi
 {
 
 //    private $partiesService;

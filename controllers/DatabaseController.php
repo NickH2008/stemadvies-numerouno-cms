@@ -3,6 +3,7 @@
 namespace controllers;
 use PDO;
 use PDOException;
+
 class DatabaseController
 {
     private PDO $pdo;

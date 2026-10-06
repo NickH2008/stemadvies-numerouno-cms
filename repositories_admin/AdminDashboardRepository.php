@@ -1,16 +1,16 @@
 <?php
 
-namespace repositories;
+namespace repositories_admin;
 
-use controllers\DatabaseController;
+use controllers_admin\AdminDatabaseController;
 
 class AdminDashboardRepository
 {
-    private DatabaseController $database;
+    private AdminDatabaseController $database;
 
     public function __construct()
     {
-        $this->database = new DatabaseController();
+        $this->database = new AdminDatabaseController();
     }
 
     public function getPositionCount(): int

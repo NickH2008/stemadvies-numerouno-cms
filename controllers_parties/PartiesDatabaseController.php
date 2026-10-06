@@ -1,6 +1,6 @@
 <?php
 
-namespace controllers\web;
+namespace controllers_parties;
 
 use PDO;
 use PDOException;
@@ -24,14 +24,14 @@ class PartiesDatabaseController
         }
     }
 
-    private function checkParty(): void
+    private function checkAdmin(): void
     {
         $user = $_SESSION['user'] ?? null;
 
         if (
             empty($user['id']) ||
             empty($user['role']) ||
-            $user['role'] !== 'party'
+            $user['role'] !== 'super_admin'
         ) {
             http_response_code(403);
             echo json_encode([
@@ -44,7 +44,7 @@ class PartiesDatabaseController
 
     public function read(string $query, array $params = []): array
     {
-        $this->checkParty();
+        $this->checkAdmin();
 
         try {
             $stmt = $this->pdo->prepare($query);
@@ -53,7 +53,7 @@ class PartiesDatabaseController
             return $stmt->fetchAll() ?: [];
 
         } catch (PDOException $e) {
-            file_put_contents(__DIR__ . '/../party-debug.log',
+            file_put_contents(__DIR__ . '/../admin-debug.log',
                 '[' . date('Y-m-d H:i:s') . '] SQL ERROR: ' . $e->getMessage() .
                 ' | Query: ' . $query .
                 ' | Params: ' . print_r($params, true) . PHP_EOL,
@@ -65,7 +65,7 @@ class PartiesDatabaseController
 
     public function save(string $query, array $params = []): bool
     {
-        $this->checkParty();
+        $this->checkAdmin();
 
         try {
             $stmt = $this->pdo->prepare($query);
@@ -74,7 +74,7 @@ class PartiesDatabaseController
             return $stmt->rowCount() > 0;
 
         } catch (PDOException $e) {
-            file_put_contents(__DIR__ . '/../party-debug.log',
+            file_put_contents(__DIR__ . '/../admin-debug.log',
                 '[' . date('Y-m-d H:i:s') . '] SQL ERROR: ' . $e->getMessage() .
                 ' | Query: ' . $query .
                 ' | Params: ' . print_r($params, true) . PHP_EOL,

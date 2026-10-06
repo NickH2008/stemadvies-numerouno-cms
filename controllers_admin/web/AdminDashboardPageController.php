@@ -1,10 +1,10 @@
 <?php
 namespace controllers_admin\web;
 
+use repositories_admin\AdminDashboardRepository;
 use services\CategoriesService;
 use services\PartiesService;
 use services\StatementsService;
-use repositories\AdminDashboardRepository;
 
 class AdminDashboardPageController
 {
