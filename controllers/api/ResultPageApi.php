@@ -7,7 +7,7 @@ class ResultPageApi
 {
 
     private $answerService;
-
+    private const MIN_ANSWERS = 10;
     public function __construct($router)
     {
 
@@ -20,16 +20,28 @@ class ResultPageApi
 
     public function getResult()
     {
+
         header('Content-Type: application/json');
 
         $input   = json_decode(file_get_contents('php://input'), true);
         $answers = $input['answers'] ?? null;
+
+
 
         if (!is_array($answers) || empty($answers)) {
             http_response_code(400);
             echo json_encode([
                 "success" => false,
                 "message" => "No answers provided"
+            ]);
+            return;
+        }
+
+        if (count($answers) < self::MIN_ANSWERS) {
+            http_response_code(400);
+            echo json_encode([
+                "success" => false,
+                "message" => "At least " . self::MIN_ANSWERS . " answers required"
             ]);
             return;
         }
