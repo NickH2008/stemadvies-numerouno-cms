@@ -30,6 +30,17 @@ class StatementsRepository
         return $result;
     }
 
+    public function getActiveStatementsWithCategory()
+    {
+        $query = "SELECT s.id, s.text, s.sort_order, c.name AS category_name
+                  FROM statements s
+                  JOIN categories c ON c.id = s.category_id
+                  WHERE s.is_active = 1
+                  ORDER BY s.sort_order, s.id";
+        $result = $this->DB->read($query);
+        return $result;
+    }
+
     public function findActiveByIds(array $ids): array
     {
         if (empty($ids)) {
