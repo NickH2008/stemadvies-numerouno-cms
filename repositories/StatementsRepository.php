@@ -30,4 +30,33 @@ class StatementsRepository
         return $result;
     }
 
+    public function findActiveByIds(array $ids): array
+    {
+        if (empty($ids)) {
+            return [];
+        }
+
+        $placeholders = [];
+        $params = [];
+        foreach (array_values($ids) as $i => $id) {
+            $placeholders[] = ":id$i";
+            $params["id$i"] = (int)$id;
+        }
+
+        $query = "SELECT id, axis_id, axis_dir, weight
+              FROM statements
+              WHERE is_active = 1 AND id IN (" . implode(',', $placeholders) . ")";
+
+        $rows = $this->DB->read($query, $params) ?: [];
+
+        $result = [];
+        foreach ($rows as $row) {
+            $result[(int)$row['id']] = [
+                'axis_id'  => (int)$row['axis_id'],
+                'axis_dir' => (int)$row['axis_dir'],
+                'weight'   => (float)$row['weight'],
+            ];
+        }
+        return $result;
+    }
 }
