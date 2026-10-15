@@ -94,3 +94,262 @@ body{
 .search-input::placeholder {
     color: var(--text-muted);
 }
+
+/*----------------------------- Stellingen-lijst -----------------------------*/
+
+.statement-count {
+    flex: none;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.statement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.statement-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-surface);
+    transition: background .15s;
+}
+
+.statement-card:hover {
+    background: var(--bg-surface-alt);
+}
+
+.statement-number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    background: var(--bg-surface-alt);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.statement-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.statement-category {
+    display: inline-block;
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-size: 11px;
+    font-weight: 650;
+    text-transform: uppercase;
+}
+
+.statement-text {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.statement-inactive {
+    flex: none;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.empty-state {
+    padding: 38px 16px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.empty-state[hidden] {
+    display: none;
+}
+
+/*----------------------------- Dialog -----------------------------*/
+
+dialog {
+    width: min(520px, calc(100% - 32px));
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+}
+
+dialog::backdrop {
+    background: rgba(4, 5, 12, .72);
+    backdrop-filter: blur(3px);
+}
+
+.dialog-content {
+    padding: 20px;
+}
+
+.dialog-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.dialog-heading h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.dialog-heading p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.close-dialog {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 7px;
+    color: var(--text-secondary);
+    background: transparent;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.close-dialog:hover {
+    color: var(--text-primary);
+    background: var(--bg-surface-alt);
+}
+
+.form-fields {
+    display: grid;
+    gap: 13px;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.field {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-primary);
+    background: var(--bg-page);
+    font: inherit;
+    font-size: 12px;
+}
+
+.field input,
+.field select {
+    height: 36px;
+}
+
+.field textarea {
+    padding: 8px;
+    resize: vertical;
+}
+
+.field textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.active-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.active-field input {
+    width: 14px;
+    height: 14px;
+    margin: 1px 0 0;
+    accent-color: var(--agree);
+}
+
+.active-field span {
+    display: grid;
+    gap: 3px;
+}
+
+.active-field strong {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.active-field small {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.button-primary {
+    color: var(--white);
+    background: var(--agree);
+}
+
+.button-primary:hover {
+    filter: brightness(1.08);
+}
+
+.button-secondary {
+    color: var(--text-secondary);
+    background: var(--bg-surface-alt);
+}
+
+.button-secondary:hover {
+    color: var(--text-primary);
+}
+
+@media (max-width: 420px) {
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+}
