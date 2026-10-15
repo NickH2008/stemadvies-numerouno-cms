@@ -84,6 +84,26 @@ class AdminDatabaseController
         }
     }
 
+    // Like save(), but succeeds when the query runs even if no rows changed (e.g. an upsert with identical values)
+    public function execute(string $query, array $params = []): bool
+    {
+        $this->checkAdmin();
+
+        try {
+            $stmt = $this->pdo->prepare($query);
+            return $stmt->execute($params);
+
+        } catch (PDOException $e) {
+            file_put_contents(__DIR__ . '/../admin-debug.log',
+                '[' . date('Y-m-d H:i:s') . '] SQL ERROR: ' . $e->getMessage() .
+                ' | Query: ' . $query .
+                ' | Params: ' . print_r($params, true) . PHP_EOL,
+                FILE_APPEND
+            );
+            return false;
+        }
+    }
+
     public function lastInsertId(): string
     {
         return $this->pdo->lastInsertId();
