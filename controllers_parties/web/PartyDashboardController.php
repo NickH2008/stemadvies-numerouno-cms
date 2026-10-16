@@ -20,6 +20,6 @@ class PartyDashboardController
         $this->authService->requireRole('party');
 
         $username = $_SESSION['user']['username'];
-        include __DIR__ . '/../parties/Home_party.php';
+        include __DIR__ . '/../../parties/Home_party.php';
     }
 }

@@ -7,7 +7,7 @@ class ResultPageApi
 {
 
     private $answerService;
-    private const MIN_ANSWERS = 10;
+    private const MIN_ANSWERS = 1;
     public function __construct($router)
     {
 
