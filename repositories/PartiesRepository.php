@@ -35,4 +35,19 @@ class PartiesRepository
 
         return $positions;
     }
+
+    public function getPositionsByParty(int $partyId): array
+    {
+        $sql = "SELECT pp.statement_id, pp.position
+            FROM party_positions pp
+            JOIN statements s ON s.id = pp.statement_id
+            WHERE s.is_active = 1 AND pp.party_id = :party_id";
+
+        $rows = $this->DB->read($sql, ['party_id' => $partyId]) ?: [];
+
+        return array_map(fn($row) => [
+            'statement_id' => (int)$row['statement_id'],
+            'position'     => (int)$row['position'],
+        ], $rows);
+    }
 }

@@ -14,4 +14,8 @@ class PartiesService
     {
         return $this->partiesRepository->getAllParties();
     }
+    public function getPositionsByParty(int $partyId)
+    {
+        return $this->partiesRepository->getPositionsByParty($partyId);
+    }
 }
