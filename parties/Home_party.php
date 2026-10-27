@@ -142,28 +142,5 @@ $lastLogin = !empty($user['last_login_at']) ? date('d-m-Y \o\m H:i', strtotime($
         </section>
     </main>
 
-    <script>
-        // Show a preview of the chosen logo before uploading
-        document.getElementById('logo-input').addEventListener('change', (event) => {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const image = document.createElement('img');
-            image.src = URL.createObjectURL(file);
-            image.alt = 'Voorbeeld nieuw logo';
-            document.getElementById('logo-preview').replaceChildren(image);
-            document.getElementById('logo-name').textContent = file.name;
-        });
-
-        // Highlight the sidebar link of the section in view
-        const links = [...document.querySelectorAll('.sb-link')];
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                links.forEach((link) => link.classList.toggle('is-active', link.hash === '#' + entry.target.id));
-            });
-        }, { rootMargin: '-40% 0px -55% 0px' });
-        document.querySelectorAll('#overzicht, #gegevens, #inloggen').forEach((section) => observer.observe(section));
-    </script>
 </body>
 </html>

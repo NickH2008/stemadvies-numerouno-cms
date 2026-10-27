@@ -16,6 +16,7 @@ class PartyDashboardController
         $this->accountService = new PartyAccountService();
 
         $router->get('/partij', [$this, 'index']);
+        $router->get('/partij_standpunten', [$this, 'standpunten']);
         $router->post('/partij/gegevens', [$this, 'updateParty']);
         $router->post('/partij/logo', [$this, 'updateLogo']);
         $router->post('/partij/gebruikersnaam', [$this, 'updateUsername']);
@@ -42,6 +43,28 @@ class PartyDashboardController
         unset($_SESSION['party_flash']);
 
         include __DIR__ . '/../../parties/Home_party.php';
+    }
+
+    public function standpunten()
+    {
+        $this->authService->requireRole('party');
+
+        $party = $this->accountService->getParty((int) $_SESSION['user']['party_id']);
+        $user = $this->accountService->getUser((int) $_SESSION['user']['id']);
+
+        if ($party === null || $user === null) {
+            $this->authService->logout();
+            header('Location: /login');
+            exit;
+        }
+
+        $username = $user['username'];
+        $logoUrl = $this->accountService->logoUrl($party['logo_path']);
+        $csrfToken = $this->csrfToken();
+        $flash = $_SESSION['party_flash'] ?? null;
+        unset($_SESSION['party_flash']);
+
+        include __DIR__ . '/../../parties/partij_standpunten.php';
     }
 
     public function updateParty()

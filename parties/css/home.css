@@ -51,9 +51,8 @@ html {
     padding: 28px;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    background:
-        radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 55%),
-        var(--bg-surface);
+    background: radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 55%),
+    var(--bg-surface);
     box-shadow: var(--shadow-card);
     scroll-margin-top: 24px;
 }
