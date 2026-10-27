@@ -50,4 +50,39 @@ class PartiesRepository
             'position'     => (int)$row['position'],
         ], $rows);
     }
+
+    public function getPartyCoordinates(): array
+    {
+        $sql = "SELECT p.id, p.name, p.short_name, p.logo_path, c.axis_id, c.coordinate
+            FROM parties p
+            LEFT JOIN v_party_coordinates c ON c.party_id = p.id
+            WHERE p.is_active = 1
+            ORDER BY p.sort_order, p.id";
+
+        $rows = $this->DB->read($sql, []) ?: [];
+
+        // Merge the two axis rows per party into one entry; missing axes stay at 0 (the centre).
+        $parties = [];
+        foreach ($rows as $row) {
+            $id = (int)$row['id'];
+            if (!isset($parties[$id])) {
+                $parties[$id] = [
+                    'id'         => $id,
+                    'name'       => $row['name'],
+                    'short_name' => $row['short_name'],
+                    'logo_path'  => $row['logo_path'],
+                    'x'          => 0.0,
+                    'y'          => 0.0,
+                ];
+            }
+
+            if ((int)$row['axis_id'] === 1) {
+                $parties[$id]['x'] = (float)$row['coordinate'];
+            } elseif ((int)$row['axis_id'] === 2) {
+                $parties[$id]['y'] = (float)$row['coordinate'];
+            }
+        }
+
+        return array_values($parties);
+    }
 }
