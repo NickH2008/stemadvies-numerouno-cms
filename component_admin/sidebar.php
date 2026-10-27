@@ -17,6 +17,9 @@ if ($sb_current === '' || $sb_current === '/index.php') {
     $sb_current = '/';
 }
 
+$_username = $_SESSION['user']['username'] ?? '';
+
+
 function sb_icon(string $name): string
 {
     $s = 'width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
@@ -72,10 +75,10 @@ function sb_icon(string $name): string
     </nav>
 
     <div class="sb-user">
-        <div class="sb-avatar">A</div>
+        <div class="sb-avatar"><img src="<?= htmlspecialchars($sb_logo_path) ?>" alt=""></div>
 
         <div class="sb-user-info">
-            <div class="sb-user-name">Beheerder</div>
+            <div class="sb-user-name"><?= htmlspecialchars($_username) ?></div>
         </div>
 
         <a class="sb-logout" href="/logout" aria-label="Uitloggen" title="Uitloggen">

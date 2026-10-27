@@ -15,9 +15,10 @@ class AuthRepository
 
     public function findByUsername(string $username): ?array
     {
-        $query = "SELECT u.id, u.username, u.password_hash, u.is_active, u.party_id, r.name AS role
+        $query = "SELECT u.id, u.username, u.password_hash, u.is_active, u.party_id, p.logo_path, r.name AS role
                   FROM users u
                   JOIN roles r ON r.id = u.role_id
+                  LEFT JOIN parties p ON p.id = u.party_id
                   WHERE u.username = :username
                   LIMIT 1";
         $result = $this->DB->read($query, ['username' => $username]);

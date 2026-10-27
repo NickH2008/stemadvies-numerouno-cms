@@ -18,4 +18,8 @@ class PartiesService
     {
         return $this->partiesRepository->getPositionsByParty($partyId);
     }
+    public function getPartyCoordinates()
+    {
+        return $this->partiesRepository->getPartyCoordinates();
+    }
 }
