@@ -56,6 +56,7 @@ class LoginPageController
             'username' => $user['username'],
             'role' => $user['role'],
             'party_id' => $user['party_id'],
+            'logo_path' => $user['logo_path'],
         ];
 
         $this->redirectByRole($user['role']);

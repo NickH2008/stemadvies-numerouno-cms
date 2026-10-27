@@ -16,11 +16,8 @@
     <header class="page-heading">
         <div>
             <h1>Standpunten</h1>
-            <p>Stel per partij en stelling het standpunt in</p>
+            <p>Bekijk per partij het gekozen standpunt bij elke stelling</p>
         </div>
-        <button class="add-party-button" type="button" id="save-positions" <?= empty($parties) || empty($statements) ? 'disabled' : '' ?>>
-            Opslaan
-        </button>
     </header>
 
     <div class="toolbar">
@@ -50,7 +47,7 @@
                             <span class="statement-inactive">Inactief</span>
                         <?php endif; ?>
                     </div>
-                    <div class="position-options" role="radiogroup" aria-label="Standpunt bij stelling <?= $index + 1 ?>">
+                    <div class="position-options" role="radiogroup" aria-label="Standpunt bij stelling <?= $index + 1 ?>" aria-disabled="true">
                         <label class="position-option option-agree">
                             <input type="radio" name="position-<?= $statementId ?>" value="1"><span>Eens</span>
                         </label>
@@ -70,6 +67,18 @@
         <p class="empty-state"><?= empty($parties) ? 'Voeg eerst een partij toe.' : 'Voeg eerst een stelling toe.' ?></p>
     <?php endif; ?>
 </main>
+
+<dialog class="readonly-dialog" id="readonly-dialog" aria-labelledby="readonly-dialog-title" aria-describedby="readonly-dialog-description">
+    <div class="readonly-dialog-content">
+        <div class="readonly-dialog-icon" aria-hidden="true">!</div>
+        <div class="readonly-dialog-copy">
+            <h2 id="readonly-dialog-title">Standpunt alleen bekijken</h2>
+            <p id="readonly-dialog-description">De superadmin kan de gekozen standpunten van een partij bekijken, maar niet aanpassen.</p>
+        </div>
+        <button class="readonly-dialog-close" type="button" aria-label="Melding sluiten" data-close-readonly-dialog>&times;</button>
+        <button class="readonly-dialog-button" type="button" data-close-readonly-dialog>Begrepen</button>
+    </div>
+</dialog>
 
 <script id="positions-data" type="application/json"><?= json_encode((object) ($positions ?? []), JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <script src="/admin/js/standpunten.js"></script>

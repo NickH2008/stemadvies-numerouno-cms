@@ -1,20 +1,13 @@
 const partySelect = document.querySelector('#party-select');
-const saveButton = document.querySelector('#save-positions');
 const summary = document.querySelector('#position-summary');
 const cards = [...document.querySelectorAll('.position-card')];
-const apiUrl = '/admin/api/positions';
+const readonlyDialog = document.querySelector('#readonly-dialog');
 
 // { party_id: { statement_id: position } }
 const positions = JSON.parse(document.querySelector('#positions-data').textContent);
-let dirty = false;
 
 function currentPositions() {
     return positions[partySelect.value] || {};
-}
-
-function setDirty(value) {
-    dirty = value;
-    saveButton.textContent = dirty ? 'Opslaan •' : 'Opslaan';
 }
 
 function updateSummary() {
@@ -36,60 +29,49 @@ function loadParty() {
             input.checked = position !== undefined && Number(input.value) === position;
         });
     });
-    setDirty(false);
     updateSummary();
 }
 
-async function savePositions() {
-    const payload = { party_id: Number(partySelect.value), positions: {} };
-    cards.forEach((card) => {
-        const checked = card.querySelector('input:checked');
-        if (checked) payload.positions[card.dataset.statementId] = Number(checked.value);
-    });
-
-    if (Object.keys(payload.positions).length === 0) {
-        window.alert('Kies voor minstens één stelling een standpunt.');
-        return;
-    }
-
-    saveButton.disabled = true;
-    try {
-        const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) {
-            throw new Error(result.message || 'De actie is niet gelukt.');
-        }
-        positions[payload.party_id] = { ...currentPositions(), ...payload.positions };
-        setDirty(false);
-    } catch (error) {
-        window.alert(error.message);
-    } finally {
-        saveButton.disabled = false;
-    }
+function showReadonlyNotice() {
+    if (!readonlyDialog.open) readonlyDialog.showModal();
 }
 
 if (partySelect.options.length) {
-    let previousParty = partySelect.value;
     partySelect.addEventListener('change', () => {
-        if (dirty && !window.confirm('Je hebt niet-opgeslagen wijzigingen. Toch wisselen van partij?')) {
-            partySelect.value = previousParty;
-            return;
-        }
-        previousParty = partySelect.value;
         loadParty();
     });
-    document.querySelector('#position-list').addEventListener('change', () => {
-        setDirty(true);
-        updateSummary();
-    });
-    saveButton.addEventListener('click', savePositions);
-    window.addEventListener('beforeunload', (event) => {
-        if (dirty) event.preventDefault();
+
+    document.querySelectorAll('.position-options').forEach((options) => {
+        options.addEventListener('click', (event) => {
+            const option = event.target.closest('.position-option');
+            if (!option) return;
+
+            event.preventDefault();
+            const card = options.closest('.position-card');
+            const selectedPosition = currentPositions()[card.dataset.statementId];
+            const clickedPosition = Number(option.querySelector('input').value);
+            if (selectedPosition !== clickedPosition) {
+                showReadonlyNotice();
+            }
+        });
+
+        options.addEventListener('change', (event) => {
+            const card = options.closest('.position-card');
+            const selectedPosition = currentPositions()[card.dataset.statementId];
+            if (Number(event.target.value) !== selectedPosition) {
+                loadParty();
+                showReadonlyNotice();
+            }
+        });
     });
 
     loadParty();
 }
+
+document.querySelectorAll('[data-close-readonly-dialog]').forEach((button) => {
+    button.addEventListener('click', () => readonlyDialog.close());
+});
+
+readonlyDialog.addEventListener('click', (event) => {
+    if (event.target === readonlyDialog) readonlyDialog.close();
+});
