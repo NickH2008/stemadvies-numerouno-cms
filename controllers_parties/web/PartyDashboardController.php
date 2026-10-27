@@ -4,19 +4,24 @@ namespace controllers_parties\web;
 
 use services\AuthService;
 use services_parties\PartyAccountService;
+use services_parties\PartyPositionsService;
 
 class PartyDashboardController
 {
     private $authService;
     private $accountService;
+    private PartyPositionsService $positionsService;
 
     public function __construct($router)
     {
         $this->authService = new AuthService();
         $this->accountService = new PartyAccountService();
+        $this->positionsService = new PartyPositionsService();
 
         $router->get('/partij', [$this, 'index']);
         $router->get('/partij_standpunten', [$this, 'standpunten']);
+
+        $router->post('/partij/standpunten', [$this, 'saveStandpunten']);
         $router->post('/partij/gegevens', [$this, 'updateParty']);
         $router->post('/partij/logo', [$this, 'updateLogo']);
         $router->post('/partij/gebruikersnaam', [$this, 'updateUsername']);
@@ -27,8 +32,8 @@ class PartyDashboardController
     {
         $this->authService->requireRole('party');
 
-        $party = $this->accountService->getParty((int) $_SESSION['user']['party_id']);
-        $user = $this->accountService->getUser((int) $_SESSION['user']['id']);
+        $party = $this->accountService->getParty((int)$_SESSION['user']['party_id']);
+        $user = $this->accountService->getUser((int)$_SESSION['user']['id']);
 
         if ($party === null || $user === null) {
             $this->authService->logout();
@@ -45,12 +50,17 @@ class PartyDashboardController
         include __DIR__ . '/../../parties/Home_party.php';
     }
 
+
     public function standpunten()
     {
         $this->authService->requireRole('party');
 
-        $party = $this->accountService->getParty((int) $_SESSION['user']['party_id']);
-        $user = $this->accountService->getUser((int) $_SESSION['user']['id']);
+        $partyId = (int)$_SESSION['user']['party_id'];
+
+        $party = $this->accountService->getParty($partyId);
+        $user = $this->accountService->getUser(
+            (int)$_SESSION['user']['id']
+        );
 
         if ($party === null || $user === null) {
             $this->authService->logout();
@@ -61,31 +71,61 @@ class PartyDashboardController
         $username = $user['username'];
         $logoUrl = $this->accountService->logoUrl($party['logo_path']);
         $csrfToken = $this->csrfToken();
+
         $flash = $_SESSION['party_flash'] ?? null;
         unset($_SESSION['party_flash']);
+
+        $statements = $this->positionsService
+            ->getStatementsForParty($partyId);
 
         include __DIR__ . '/../../parties/partij_standpunten.php';
     }
 
+
+    public function saveStandpunten(): void
+    {
+        $this->guardPost();
+
+        $partyId = (int)$_SESSION['user']['party_id'];
+        $positions = $_POST['positions'] ?? null;
+
+        $saved = $this->positionsService->savePositions(
+            $partyId,
+            $positions
+        );
+
+        $_SESSION['party_flash'] = [
+            'section' => 'top',
+            'type' => $saved ? 'success' : 'error',
+            'message' => $saved
+                ? 'Opties opgeslagen!'
+                : 'Standpunten opslaan is niet gelukt. Controleer je keuzes en probeer het opnieuw.',
+        ];
+
+        header('Location: /partij_standpunten');
+        exit;
+    }
+
+
     public function updateParty()
     {
         $this->guardPost();
-        $error = $this->accountService->updateParty((int) $_SESSION['user']['party_id'], $_POST);
+        $error = $this->accountService->updateParty((int)$_SESSION['user']['party_id'], $_POST);
         $this->finish('gegevens', $error, 'Je partijgegevens zijn opgeslagen.');
     }
 
     public function updateLogo()
     {
         $this->guardPost();
-        $error = $this->accountService->updateLogo((int) $_SESSION['user']['party_id'], $_FILES['logo'] ?? null);
+        $error = $this->accountService->updateLogo((int)$_SESSION['user']['party_id'], $_FILES['logo'] ?? null);
         $this->finish('gegevens', $error, 'Je logo is bijgewerkt.');
     }
 
     public function updateUsername()
     {
         $this->guardPost();
-        $userId = (int) $_SESSION['user']['id'];
-        $error = $this->accountService->updateUsername($userId, (string) ($_POST['username'] ?? ''));
+        $userId = (int)$_SESSION['user']['id'];
+        $error = $this->accountService->updateUsername($userId, (string)($_POST['username'] ?? ''));
 
         if ($error === null) {
             $_SESSION['user']['username'] = $this->accountService->getUser($userId)['username'];
@@ -97,10 +137,10 @@ class PartyDashboardController
     {
         $this->guardPost();
         $error = $this->accountService->updatePassword(
-            (int) $_SESSION['user']['id'],
-            (string) ($_POST['current_password'] ?? ''),
-            (string) ($_POST['new_password'] ?? ''),
-            (string) ($_POST['confirm_password'] ?? '')
+            (int)$_SESSION['user']['id'],
+            (string)($_POST['current_password'] ?? ''),
+            (string)($_POST['new_password'] ?? ''),
+            (string)($_POST['confirm_password'] ?? '')
         );
 
         if ($error === null) {
