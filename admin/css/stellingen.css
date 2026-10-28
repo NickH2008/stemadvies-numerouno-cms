@@ -120,6 +120,10 @@ body{
     transition: background .15s;
 }
 
+.statement-card[hidden] {
+    display: none;
+}
+
 .statement-card:hover {
     background: var(--bg-surface-alt);
 }
