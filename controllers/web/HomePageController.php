@@ -25,7 +25,7 @@ class HomePageController
 
     public function redirectToLogin(): void
     {
-        header('Location: /login');
+        header('Location: ' . BASE_PATH . '/login');
         exit;
     }
 

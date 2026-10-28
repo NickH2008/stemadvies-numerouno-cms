@@ -34,9 +34,9 @@ class PartyPositionsRepository
             s.is_active,
             c.name AS category_name,
             pp.position
-        FROM statements s
-        JOIN categories c ON c.id = s.category_id
-        LEFT JOIN party_positions pp
+        FROM stemwijzer_statements s
+        JOIN stemwijzer_categories c ON c.id = s.category_id
+        LEFT JOIN stemwijzer_party_positions pp
             ON pp.statement_id = s.id
             AND pp.party_id = :party_id
         WHERE s.is_active = 1
@@ -54,7 +54,7 @@ class PartyPositionsRepository
             $this->pdo->beginTransaction();
 
             $sql = '
-                INSERT INTO party_positions
+                INSERT INTO stemwijzer_party_positions
                     (party_id, statement_id, position)
                 VALUES
                     (:party_id, :statement_id, :position)
@@ -87,7 +87,7 @@ class PartyPositionsRepository
     public function getActiveStatementIds(): array
     {
         $stmt = $this->pdo->query(
-            'SELECT id FROM statements WHERE is_active = 1'
+            'SELECT id FROM stemwijzer_statements WHERE is_active = 1'
         );
 
         return array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));

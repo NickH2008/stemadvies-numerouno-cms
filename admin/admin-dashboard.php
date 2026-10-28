@@ -11,8 +11,8 @@ $recentStatements = (array) ($recentStatements ?? []);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard | Stemadvies</title>
-    <link rel="stylesheet" href="/parties/css/main.css">
-    <link rel="stylesheet" href="/admin/css/dashboard.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/main.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/admin/css/dashboard.css">
 </head>
 <body class="admin-dashboard">
 <?php include __DIR__ . '/../component_admin/sidebar.php'; ?>
@@ -26,21 +26,21 @@ $recentStatements = (array) ($recentStatements ?? []);
     </header>
 
     <section class="dashboard-stats" aria-label="Overzicht">
-        <a class="stat-card" href="/admin/partijen">
+        <a class="stat-card" href="<?= BASE_PATH ?>/admin/partijen">
             <span class="stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5h13l-2.5 4L18 13H5" fill="currentColor" stroke="none"/></svg>
             </span>
             <span class="stat-copy"><strong><?= number_format($partyCount) ?></strong><span>Politieke partijen</span></span>
             <span class="stat-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a class="stat-card" href="/admin/stellingen">
+        <a class="stat-card" href="<?= BASE_PATH ?>/admin/stellingen">
             <span class="stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg>
             </span>
             <span class="stat-copy"><strong><?= number_format($statementCount) ?></strong><span>Stellingen</span></span>
             <span class="stat-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a class="stat-card" href="/admin/standpunten">
+        <a class="stat-card" href="<?= BASE_PATH ?>/admin/standpunten">
             <span class="stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.5 2.5 6.3 9 9.5-6.5 3.2-8.3 5-9 9.5C11.3 17 9.5 15.2 3 12c6.5-3.2 8.3-5 9-9.5Z"/></svg>
             </span>
@@ -52,7 +52,7 @@ $recentStatements = (array) ($recentStatements ?? []);
     <section class="recent-panel" aria-labelledby="recent-title">
         <header class="recent-heading">
             <h2 id="recent-title">Recente stellingen</h2>
-            <a href="/admin/stellingen">Alles bekijken <span aria-hidden="true">&rarr;</span></a>
+            <a href="<?= BASE_PATH ?>/admin/stellingen">Alles bekijken <span aria-hidden="true">&rarr;</span></a>
         </header>
 
         <?php if ($recentStatements === []): ?>

@@ -5,7 +5,7 @@ const search = document.querySelector('#party-search');
 const count = document.querySelector('#party-count');
 const emptyState = document.querySelector('#empty-state');
 const logoPreview = document.querySelector('#logo-preview');
-const apiUrl = '/admin/api/parties';
+const apiUrl = BASE_PATH + '/admin/api/parties';
 let editingCard = null;
 let previewObjectUrl = null;
 
@@ -13,7 +13,7 @@ function partyLogoUrl(path) {
     const logoPath = (path || '').trim();
     if (!logoPath) return '';
     if (/^(?:https?:)?\/\//i.test(logoPath) || logoPath.startsWith('/')) return logoPath;
-    return `/admin/${logoPath.replace(/^(?:\.\/)+/, '')}`;
+    return `${BASE_PATH}/admin/${logoPath.replace(/^(?:\.\/)+/, '')}`;
 }
 
 async function requestParty(url, method, payload) {

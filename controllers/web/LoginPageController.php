@@ -65,13 +65,13 @@ class LoginPageController
     public function logout()
     {
         $this->authService->logout();
-        header('Location: /login');
+        header('Location: ' . BASE_PATH . '/login');
         exit;
     }
 
     private function redirectByRole(string $role): void
     {
-        header('Location: ' . ($role === 'super_admin' ? '/admin/admin-dashboard' : '/partij'));
+        header('Location: ' . BASE_PATH . ($role === 'super_admin' ? '/admin/admin-dashboard' : '/partij'));
         exit;
     }
 

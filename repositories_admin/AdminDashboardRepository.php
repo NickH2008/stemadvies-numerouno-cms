@@ -15,7 +15,7 @@ class AdminDashboardRepository
 
     public function getPositionCount(): int
     {
-        $result = $this->database->read('SELECT COUNT(DISTINCT statement_id) AS total FROM party_positions');
+        $result = $this->database->read('SELECT COUNT(DISTINCT statement_id) AS total FROM stemwijzer_party_positions');
 
         return (int) ($result[0]['total'] ?? 0);
     }

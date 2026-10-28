@@ -19,8 +19,8 @@ class AdminStatementsRepository
             'SELECT s.id, s.category_id, s.axis_id, s.axis_dir,
                     s.weight, s.text, s.is_active, s.sort_order,
                     c.name AS category_name
-             FROM statements s
-             JOIN categories c ON c.id = s.category_id
+             FROM stemwijzer_statements s
+             JOIN stemwijzer_categories c ON c.id = s.category_id
              WHERE s.id = :id',
             ['id' => $id]
         );
@@ -31,21 +31,21 @@ class AdminStatementsRepository
     public function getCategories(): array
     {
         return $this->database->read(
-            'SELECT id, name FROM categories ORDER BY name'
+            'SELECT id, name FROM stemwijzer_categories ORDER BY name'
         );
     }
 
     public function getAxes(): array
     {
         return $this->database->read(
-            'SELECT id, name, label_min, label_max FROM axes ORDER BY id'
+            'SELECT id, name, label_min, label_max FROM stemwijzer_axes ORDER BY id'
         );
     }
 
     public function categoryExists(int $id): bool
     {
         return $this->database->read(
-                'SELECT id FROM categories WHERE id = :id',
+                'SELECT id FROM stemwijzer_categories WHERE id = :id',
                 ['id' => $id]
             ) !== [];
     }
@@ -53,7 +53,7 @@ class AdminStatementsRepository
     public function axisExists(int $id): bool
     {
         return $this->database->read(
-                'SELECT id FROM axes WHERE id = :id',
+                'SELECT id FROM stemwijzer_axes WHERE id = :id',
                 ['id' => $id]
             ) !== [];
     }
@@ -61,11 +61,11 @@ class AdminStatementsRepository
     public function create(array $statement): string|false
     {
         $saved = $this->database->save(
-            'INSERT INTO statements
+            'INSERT INTO stemwijzer_statements
                 (category_id, axis_id, axis_dir, weight, text, is_active, sort_order)
              SELECT :category_id, :axis_id, :axis_dir, :weight, :text, :is_active,
                     COALESCE(MAX(sort_order), 0) + 1
-             FROM statements',
+             FROM stemwijzer_statements',
             $statement
         );
 
@@ -81,7 +81,7 @@ class AdminStatementsRepository
         $statement['id'] = $id;
 
         return $this->database->save(
-            'UPDATE statements
+            'UPDATE stemwijzer_statements
              SET category_id = :category_id,
                  axis_id = :axis_id,
                  axis_dir = :axis_dir,
@@ -100,7 +100,7 @@ class AdminStatementsRepository
         }
 
         return $this->database->save(
-            'DELETE FROM statements WHERE id = :id',
+            'DELETE FROM stemwijzer_statements WHERE id = :id',
             ['id' => $id]
         );
     }

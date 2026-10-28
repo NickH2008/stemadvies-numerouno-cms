@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Inloggen | Stemadvies</title>
-    <link rel="stylesheet" href="/parties/css/main.css">
-    <link rel="stylesheet" href="/parties/css/login.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/main.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/login.css">
 </head>
 <body class="login-page">
     <main class="login-shell">
-        <a class="login-brand" href="/" aria-label="Stemadvies">
-            <img src="/admin/assets/logo.png" alt="">
+        <a class="login-brand" href="<?= BASE_PATH ?>/" aria-label="Stemadvies">
+            <img src="<?= BASE_PATH ?>/admin/assets/logo.png" alt="">
             <span>Stemadvies<small>Beheeromgeving</small></span>
         </a>
 
@@ -25,7 +25,7 @@
                 <p class="login-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
             <?php endif; ?>
 
-            <form class="login-form" action="/login" method="post">
+            <form class="login-form" action="<?= BASE_PATH ?>/login" method="post">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 <label for="username">Gebruikersnaam</label>
                 <input type="text" name="username" id="username" value="<?= htmlspecialchars($username ?? '', ENT_QUOTES, 'UTF-8') ?>" autocomplete="username" required autofocus>

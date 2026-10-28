@@ -15,7 +15,7 @@ class StatementsRepository
 
     public function getAllStatements()
     {
-        $query = "SELECT * FROM statements";
+        $query = "SELECT * FROM stemwijzer_statements";
         $result = $this->DB->read($query);
         return $result;
     }
@@ -23,8 +23,8 @@ class StatementsRepository
     public function getAllStatementsWithCategory()
     {
         $query = "SELECT s.*, c.name AS category_name
-                  FROM statements s
-                  JOIN categories c ON c.id = s.category_id
+                  FROM stemwijzer_statements s
+                  JOIN stemwijzer_categories c ON c.id = s.category_id
                   ORDER BY s.sort_order, s.id";
         $result = $this->DB->read($query);
         return $result;
@@ -33,8 +33,8 @@ class StatementsRepository
     public function getActiveStatementsWithCategory()
     {
         $query = "SELECT s.id, s.text, s.sort_order, c.name AS category_name
-                  FROM statements s
-                  JOIN categories c ON c.id = s.category_id
+                  FROM stemwijzer_statements s
+                  JOIN stemwijzer_categories c ON c.id = s.category_id
                   WHERE s.is_active = 1
                   ORDER BY s.sort_order, s.id";
         $result = $this->DB->read($query);
@@ -55,7 +55,7 @@ class StatementsRepository
         }
 
         $query = "SELECT id, axis_id, axis_dir, weight
-              FROM statements
+              FROM stemwijzer_statements
               WHERE is_active = 1 AND id IN (" . implode(',', $placeholders) . ")";
 
         $rows = $this->DB->read($query, $params) ?: [];

@@ -47,7 +47,7 @@ class PartyAccountService
         if (preg_match('#^(?:https?:)?//#i', $logoPath) || str_starts_with($logoPath, '/')) {
             return $logoPath;
         }
-        return '/admin/' . preg_replace('#^(?:\./)+#', '', $logoPath);
+        return BASE_PATH . '/admin/' . preg_replace('#^(?:\./)+#', '', $logoPath);
     }
 
     // Returns an error message, or null on success

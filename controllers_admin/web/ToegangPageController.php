@@ -17,7 +17,7 @@ class ToegangPageController
     public function index(): void
     {
         if (($_SESSION['user']['role'] ?? null) !== 'super_admin') {
-            header('Location: /login');
+            header('Location: ' . BASE_PATH . '/login');
             exit;
         }
 

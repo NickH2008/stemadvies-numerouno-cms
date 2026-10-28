@@ -76,7 +76,7 @@ accessForm.addEventListener('submit', async (event) => {
     saveButton.disabled = true;
 
     try {
-        const response = await fetch(`/admin/api/access/${encodeURIComponent(activeCard.dataset.partyId)}`, {
+        const response = await fetch(`${BASE_PATH}/admin/api/access/${encodeURIComponent(activeCard.dataset.partyId)}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -128,7 +128,7 @@ createPartyForm.addEventListener('submit', async (event) => {
     saveButton.disabled = true;
 
     try {
-        const response = await fetch('/admin/api/parties', {
+        const response = await fetch(BASE_PATH + '/admin/api/parties', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

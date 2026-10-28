@@ -1,10 +1,19 @@
 <?php
 
+// Submap waarin de app draait (bijv. '/stemadvies-numerouno-cms'), leeg als hij in de webroot staat
+$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+define('BASE_PATH', $basePath === '.' ? '' : $basePath);
+
+// Haal de submap van de URI af zodat de router met paden als '/login' blijft werken
+if (BASE_PATH !== '' && str_starts_with($_SERVER['REQUEST_URI'] ?? '', BASE_PATH)) {
+    $_SERVER['REQUEST_URI'] = substr($_SERVER['REQUEST_URI'], strlen(BASE_PATH)) ?: '/';
+}
+
 if (
     parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) === '/' &&
     ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
 ) {
-    header('Location: /login', true, 302);
+    header('Location: ' . BASE_PATH . '/login', true, 302);
     exit;
 }
 

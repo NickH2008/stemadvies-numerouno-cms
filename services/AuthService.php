@@ -36,7 +36,7 @@ class AuthService
         $role = $_SESSION['user']['role'] ?? null;
 
         if (!in_array($role, $roles, true)) {
-            header('Location: /login');
+            header('Location: ' . BASE_PATH . '/login');
             exit;
         }
     }

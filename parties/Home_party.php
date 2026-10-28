@@ -17,8 +17,8 @@ $lastLogin = !empty($user['last_login_at']) ? date('d-m-Y \o\m H:i', strtotime($
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $e($party['name']) ?> | Stemadvies</title>
-    <link rel="stylesheet" href="/parties/css/main.css">
-    <link rel="stylesheet" href="/parties/css/home.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/main.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/home.css">
 </head>
 <body class="party-home">
 <?php include __DIR__ . '/component_parties/sidebar.php'; ?>
@@ -50,7 +50,7 @@ $lastLogin = !empty($user['last_login_at']) ? date('d-m-Y \o\m H:i', strtotime($
                 login <?= $e($lastLogin) ?></p>
         </div>
 
-        <a class="ph-btn ph-btn-ghost ph-logout" href="/logout">
+        <a class="ph-btn ph-btn-ghost ph-logout" href="<?= BASE_PATH ?>/logout">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
@@ -67,7 +67,7 @@ $lastLogin = !empty($user['last_login_at']) ? date('d-m-Y \o\m H:i', strtotime($
         <?= $flashFor('gegevens') ?>
 
         <div class="ph-grid">
-            <form class="ph-card ph-form" action="/partij/logo" method="post" enctype="multipart/form-data">
+            <form class="ph-card ph-form" action="<?= BASE_PATH ?>/partij/logo" method="post" enctype="multipart/form-data">
                 <h3>Logo</h3>
                 <input type="hidden" name="csrf_token" value="<?= $e($csrfToken) ?>">
                 <div class="ph-logo-edit">
@@ -91,7 +91,7 @@ $lastLogin = !empty($user['last_login_at']) ? date('d-m-Y \o\m H:i', strtotime($
                 <button class="ph-btn" type="submit">Logo uploaden</button>
             </form>
 
-            <form class="ph-card ph-form" action="/partij/gegevens" method="post">
+            <form class="ph-card ph-form" action="<?= BASE_PATH ?>/partij/gegevens" method="post">
                 <h3>Algemeen</h3>
                 <input type="hidden" name="csrf_token" value="<?= $e($csrfToken) ?>">
 
@@ -119,7 +119,7 @@ $lastLogin = !empty($user['last_login_at']) ? date('d-m-Y \o\m H:i', strtotime($
         <?= $flashFor('inloggen') ?>
 
         <div class="ph-grid">
-            <form class="ph-card ph-form" action="/partij/gebruikersnaam" method="post">
+            <form class="ph-card ph-form" action="<?= BASE_PATH ?>/partij/gebruikersnaam" method="post">
                 <h3>Gebruikersnaam</h3>
                 <input type="hidden" name="csrf_token" value="<?= $e($csrfToken) ?>">
 
@@ -131,7 +131,7 @@ $lastLogin = !empty($user['last_login_at']) ? date('d-m-Y \o\m H:i', strtotime($
                 <button class="ph-btn" type="submit">Gebruikersnaam opslaan</button>
             </form>
 
-            <form class="ph-card ph-form" action="/partij/wachtwoord" method="post">
+            <form class="ph-card ph-form" action="<?= BASE_PATH ?>/partij/wachtwoord" method="post">
                 <h3>Wachtwoord</h3>
                 <input type="hidden" name="csrf_token" value="<?= $e($csrfToken) ?>">
 

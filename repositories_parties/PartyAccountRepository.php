@@ -16,7 +16,7 @@ class PartyAccountRepository
     public function getParty(int $partyId): ?array
     {
         $result = $this->DB->read(
-            'SELECT id, name, short_name, website, logo_path FROM parties WHERE id = :id LIMIT 1',
+            'SELECT id, name, short_name, website, logo_path FROM stemwijzer_parties WHERE id = :id LIMIT 1',
             ['id' => $partyId]
         );
         return $result[0] ?? null;
@@ -25,7 +25,7 @@ class PartyAccountRepository
     public function updateParty(int $partyId, array $party): bool
     {
         return $this->DB->save(
-            'UPDATE parties SET name = :name, short_name = :short_name, website = :website WHERE id = :id',
+            'UPDATE stemwijzer_parties SET name = :name, short_name = :short_name, website = :website WHERE id = :id',
             [...$party, 'id' => $partyId]
         );
     }
@@ -33,7 +33,7 @@ class PartyAccountRepository
     public function updateLogo(int $partyId, string $logoPath): bool
     {
         return $this->DB->save(
-            'UPDATE parties SET logo_path = :logo_path WHERE id = :id',
+            'UPDATE stemwijzer_parties SET logo_path = :logo_path WHERE id = :id',
             ['logo_path' => $logoPath, 'id' => $partyId]
         );
     }
@@ -41,7 +41,7 @@ class PartyAccountRepository
     public function getUser(int $userId): ?array
     {
         $result = $this->DB->read(
-            'SELECT id, username, password_hash, last_login_at FROM users WHERE id = :id LIMIT 1',
+            'SELECT id, username, password_hash, last_login_at FROM stemwijzer_users WHERE id = :id LIMIT 1',
             ['id' => $userId]
         );
         return $result[0] ?? null;
@@ -50,7 +50,7 @@ class PartyAccountRepository
     public function usernameTaken(string $username, int $exceptUserId): bool
     {
         $result = $this->DB->read(
-            'SELECT id FROM users WHERE username = :username AND id <> :id LIMIT 1',
+            'SELECT id FROM stemwijzer_users WHERE username = :username AND id <> :id LIMIT 1',
             ['username' => $username, 'id' => $exceptUserId]
         );
         return !empty($result);
@@ -59,7 +59,7 @@ class PartyAccountRepository
     public function updateUsername(int $userId, string $username): bool
     {
         return $this->DB->save(
-            'UPDATE users SET username = :username WHERE id = :id',
+            'UPDATE stemwijzer_users SET username = :username WHERE id = :id',
             ['username' => $username, 'id' => $userId]
         );
     }
@@ -67,7 +67,7 @@ class PartyAccountRepository
     public function updatePassword(int $userId, string $passwordHash): bool
     {
         return $this->DB->save(
-            'UPDATE users SET password_hash = :password_hash WHERE id = :id',
+            'UPDATE stemwijzer_users SET password_hash = :password_hash WHERE id = :id',
             ['password_hash' => $passwordHash, 'id' => $userId]
         );
     }

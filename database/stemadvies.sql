@@ -14,19 +14,19 @@ USE stemadvies;
 -- Lookup tables
 -- ---------------------------------------------------------------------
 
-CREATE TABLE roles (
+CREATE TABLE stemwijzer_roles (
   id   TINYINT UNSIGNED PRIMARY KEY,
   name VARCHAR(30) NOT NULL UNIQUE
 ) ENGINE=InnoDB;
 
-CREATE TABLE axes (
+CREATE TABLE stemwijzer_axes (
   id        TINYINT UNSIGNED PRIMARY KEY,
   name      VARCHAR(30) NOT NULL UNIQUE,   -- internal name
   label_min VARCHAR(30) NOT NULL,          -- compass label at -1
   label_max VARCHAR(30) NOT NULL           -- compass label at +1
 ) ENGINE=InnoDB;
 
-CREATE TABLE categories (
+CREATE TABLE stemwijzer_categories (
   id   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(50) NOT NULL UNIQUE         -- e.g. "Wonen"
 ) ENGINE=InnoDB;
@@ -35,7 +35,7 @@ CREATE TABLE categories (
 -- Main tables
 -- ---------------------------------------------------------------------
 
-CREATE TABLE parties (
+CREATE TABLE stemwijzer_parties (
   id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name       VARCHAR(100) NOT NULL,        -- "GroenLinks-PvdA"
   short_name VARCHAR(20)  NOT NULL,        -- "GL-PvdA" (Afkorting)
@@ -47,7 +47,7 @@ CREATE TABLE parties (
   updated_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-CREATE TABLE users (
+CREATE TABLE stemwijzer_users (
   id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   role_id       TINYINT UNSIGNED NOT NULL,
   party_id      INT UNSIGNED NULL,               -- NULL for super admin, required for party accounts
@@ -57,15 +57,15 @@ CREATE TABLE users (
   last_login_at TIMESTAMP    NULL,
   created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  CONSTRAINT fk_users_role  FOREIGN KEY (role_id)  REFERENCES roles(id),
-  CONSTRAINT fk_users_party FOREIGN KEY (party_id) REFERENCES parties(id) ON DELETE CASCADE,
+  CONSTRAINT fk_users_role  FOREIGN KEY (role_id)  REFERENCES stemwijzer_roles(id),
+  CONSTRAINT fk_users_party FOREIGN KEY (party_id) REFERENCES stemwijzer_parties(id) ON DELETE CASCADE,
   CONSTRAINT uq_users_party UNIQUE (party_id),   -- one login per party
   CONSTRAINT ck_users_role_party CHECK (
     (role_id = 1 AND party_id IS NULL) OR (role_id = 2 AND party_id IS NOT NULL)
   )
 ) ENGINE=InnoDB;
 
-CREATE TABLE statements (
+CREATE TABLE stemwijzer_statements (
   id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   category_id INT UNSIGNED NOT NULL,
   axis_id     TINYINT UNSIGNED NOT NULL,          -- which compass axis this statement affects
@@ -76,22 +76,22 @@ CREATE TABLE statements (
   sort_order  INT          NOT NULL DEFAULT 0,
   created_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  CONSTRAINT fk_statements_category FOREIGN KEY (category_id) REFERENCES categories(id),
-  CONSTRAINT fk_statements_axis     FOREIGN KEY (axis_id)     REFERENCES axes(id),
+  CONSTRAINT fk_statements_category FOREIGN KEY (category_id) REFERENCES stemwijzer_categories(id),
+  CONSTRAINT fk_statements_axis     FOREIGN KEY (axis_id)     REFERENCES stemwijzer_axes(id),
   CONSTRAINT ck_statements_dir      CHECK (axis_dir IN (-1, 1)),
   CONSTRAINT ck_statements_weight   CHECK (weight > 0),
   INDEX idx_statements_active (is_active, sort_order)
 ) ENGINE=InnoDB;
 
-CREATE TABLE party_positions (
+CREATE TABLE stemwijzer_party_positions (
   party_id     INT UNSIGNED NOT NULL,
   statement_id INT UNSIGNED NOT NULL,
   position     TINYINT NOT NULL,                  -- 1 = eens, 0 = geen mening, -1 = oneens
   explanation  TEXT NULL,                         -- optional: why the party takes this position
   updated_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (party_id, statement_id),
-  CONSTRAINT fk_pp_party     FOREIGN KEY (party_id)     REFERENCES parties(id)    ON DELETE CASCADE,
-  CONSTRAINT fk_pp_statement FOREIGN KEY (statement_id) REFERENCES statements(id) ON DELETE CASCADE,
+  CONSTRAINT fk_pp_party     FOREIGN KEY (party_id)     REFERENCES stemwijzer_parties(id)    ON DELETE CASCADE,
+  CONSTRAINT fk_pp_statement FOREIGN KEY (statement_id) REFERENCES stemwijzer_statements(id) ON DELETE CASCADE,
   CONSTRAINT ck_pp_position  CHECK (position IN (-1, 0, 1))
 ) ENGINE=InnoDB;
 
@@ -100,13 +100,13 @@ CREATE TABLE party_positions (
 -- Same formula the app uses for the user's answers.
 -- ---------------------------------------------------------------------
 
-CREATE VIEW v_party_coordinates AS
+CREATE VIEW stemwijzer_v_party_coordinates AS
 SELECT
   pp.party_id,
   s.axis_id,
   SUM(pp.position * s.axis_dir * s.weight) / SUM(s.weight) AS coordinate
-FROM party_positions pp
-JOIN statements s ON s.id = pp.statement_id
+FROM stemwijzer_party_positions pp
+JOIN stemwijzer_statements s ON s.id = pp.statement_id
 WHERE s.is_active = 1
 GROUP BY pp.party_id, s.axis_id;
 
@@ -114,15 +114,15 @@ GROUP BY pp.party_id, s.axis_id;
 -- Seed data
 -- =====================================================================
 
-INSERT INTO roles (id, name) VALUES
+INSERT INTO stemwijzer_roles (id, name) VALUES
   (1, 'super_admin'),
   (2, 'party');
 
-INSERT INTO axes (id, name, label_min, label_max) VALUES
+INSERT INTO stemwijzer_axes (id, name, label_min, label_max) VALUES
   (1, 'economic', 'Links',        'Rechts'),
   (2, 'cultural', 'Conservatief', 'Progressief');
 
-INSERT INTO categories (id, name) VALUES
+INSERT INTO stemwijzer_categories (id, name) VALUES
   (1, 'Wonen'),
   (2, 'Klimaat'),
   (3, 'Pensioenen'),
@@ -133,7 +133,7 @@ INSERT INTO categories (id, name) VALUES
   (8, 'Onderwijs'),
   (9, 'Mobiliteit');
 
-INSERT INTO parties (id, name, short_name, website, sort_order) VALUES
+INSERT INTO stemwijzer_parties (id, name, short_name, website, sort_order) VALUES
   (1,  'PVV',              'PVV',    'https://www.pvv.nl/', 1),
   (2,  'GroenLinks-PvdA',  'GL-PvdA', NULL, 2),
   (3,  'VVD',              'VVD',    NULL, 3),
@@ -150,7 +150,7 @@ INSERT INTO parties (id, name, short_name, website, sort_order) VALUES
 -- axis_id: 1 = economic, 2 = cultural
 -- axis_dir: direction of "eens". These assignments are a first proposal:
 -- review them with the product owner before you rely on the compass.
-INSERT INTO statements (id, category_id, axis_id, axis_dir, text, sort_order) VALUES
+INSERT INTO stemwijzer_statements (id, category_id, axis_id, axis_dir, text, sort_order) VALUES
   (1,  1, 1, -1, 'De overheid moet meer investeren in betaalbare huurwoningen.', 1),
   (2,  2, 2,  1, 'Nederland moet sneller overstappen op volledig duurzame energie.', 2),
   (3,  3, 1, -1, 'De AOW-leeftijd moet worden verlaagd naar 65 jaar.', 3),
@@ -164,7 +164,7 @@ INSERT INTO statements (id, category_id, axis_id, axis_dir, text, sort_order) VA
 
 -- Example positions for PVV (party 1), taken from the design mockup.
 -- 1 = eens, 0 = geen mening, -1 = oneens
-INSERT INTO party_positions (party_id, statement_id, position) VALUES
+INSERT INTO stemwijzer_party_positions (party_id, statement_id, position) VALUES
   (1, 1,  1),
   (1, 2, -1),
   (1, 3,  1),
@@ -182,6 +182,6 @@ INSERT INTO party_positions (party_id, statement_id, position) VALUES
 --   echo password_hash('your-password-here', PASSWORD_DEFAULT);
 -- ---------------------------------------------------------------------
 
-INSERT INTO users (role_id, party_id, username, password_hash) VALUES
+INSERT INTO stemwijzer_users (role_id, party_id, username, password_hash) VALUES
   (1, NULL, 'superadmin', 'REPLACE_WITH_PASSWORD_HASH'),
   (2, 1,    'pvv',        'REPLACE_WITH_PASSWORD_HASH');

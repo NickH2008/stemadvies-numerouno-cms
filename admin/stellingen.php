@@ -6,8 +6,8 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Stellingen</title>
-    <link rel="stylesheet" href="/parties/css/main.css">
-    <link rel="stylesheet" href="/admin/css/stellingen.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/main.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/admin/css/stellingen.css">
 </head>
 <body>
 <?php include __DIR__ . '/../component_admin/sidebar.php'; ?>
@@ -142,7 +142,8 @@
     </form>
 </dialog>
 
-<script src="/admin/js/stellingen.js"></script>
+<script>const BASE_PATH = <?= json_encode(BASE_PATH) ?>;</script>
+<script src="<?= BASE_PATH ?>/admin/js/stellingen.js"></script>
 
 </body>
 </html>

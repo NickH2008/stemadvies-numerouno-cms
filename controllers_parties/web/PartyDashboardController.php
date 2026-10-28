@@ -37,7 +37,7 @@ class PartyDashboardController
 
         if ($party === null || $user === null) {
             $this->authService->logout();
-            header('Location: /login');
+            header('Location: ' . BASE_PATH . '/login');
             exit;
         }
 
@@ -64,7 +64,7 @@ class PartyDashboardController
 
         if ($party === null || $user === null) {
             $this->authService->logout();
-            header('Location: /login');
+            header('Location: ' . BASE_PATH . '/login');
             exit;
         }
 
@@ -102,7 +102,7 @@ class PartyDashboardController
                 : 'Standpunten opslaan is niet gelukt. Controleer je keuzes en probeer het opnieuw.',
         ];
 
-        header('Location: /partij_standpunten');
+        header('Location: ' . BASE_PATH . '/partij_standpunten');
         exit;
     }
 
@@ -166,7 +166,7 @@ class PartyDashboardController
             'type' => $error === null ? 'success' : 'error',
             'message' => $error ?? $success,
         ];
-        header('Location: /partij' . ($section !== '' ? '#' . $section : ''));
+        header('Location: ' . BASE_PATH . '/partij' . ($section !== '' ? '#' . $section : ''));
         exit;
     }
 

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Toegangsbeheer | Stemadvies</title>
-    <link rel="stylesheet" href="/parties/css/main.css">
-    <link rel="stylesheet" href="/admin/css/toegang.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/main.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/admin/css/toegang.css">
 </head>
 <body class="access-view">
     <?php include __DIR__ . '/../component_admin/sidebar.php'; ?>
@@ -33,7 +33,7 @@
                 $partyName = (string) ($account['name'] ?? '');
                 $shortName = (string) ($account['short_name'] ?? $partyName);
                 $logoPath = trim((string) ($account['logo_path'] ?? ''));
-                $logoUrl = $logoPath === '' ? '' : '/admin/' . preg_replace('#^(?:\./)+#', '', $logoPath);
+                $logoUrl = $logoPath === '' ? '' : BASE_PATH . '/admin/' . preg_replace('#^(?:\./)+#', '', $logoPath);
                 $hasAccount = !empty($account['account_id']);
                 $isActive = $hasAccount && (int) ($account['account_is_active'] ?? 0) === 1;
                 $status = !$hasAccount ? 'Nog niet ingesteld' : ($isActive ? 'Actief' : 'Geblokkeerd');
@@ -152,6 +152,7 @@
         </form>
     </dialog>
 
-    <script src="/admin/js/toegang.js"></script>
+    <script>const BASE_PATH = <?= json_encode(BASE_PATH) ?>;</script>
+    <script src="<?= BASE_PATH ?>/admin/js/toegang.js"></script>
 </body>
 </html>

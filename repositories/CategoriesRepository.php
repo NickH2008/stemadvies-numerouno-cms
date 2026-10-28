@@ -15,7 +15,7 @@ class CategoriesRepository
     public function getAllCategories()
     {
 
-        $query = "SELECT * FROM categories";
+        $query = "SELECT * FROM stemwijzer_categories";
         $result = $this->DB->read($query);
         return $result;
     }

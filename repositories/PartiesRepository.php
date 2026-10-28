@@ -15,15 +15,15 @@ class PartiesRepository
    public function getAllParties()
     {
 
-        $query = "SELECT * FROM parties";
+        $query = "SELECT * FROM stemwijzer_parties";
         $result = $this->DB->read($query);
         return $result;
     }
     public function getAllPositions(): array
     {
         $sql = "SELECT pp.party_id, pp.statement_id, pp.position
-            FROM party_positions pp
-            JOIN statements s ON s.id = pp.statement_id
+            FROM stemwijzer_party_positions pp
+            JOIN stemwijzer_statements s ON s.id = pp.statement_id
             WHERE s.is_active = 1";
 
         $rows = $this->DB->read($sql, []) ?: [];
@@ -39,8 +39,8 @@ class PartiesRepository
     public function getPositionsByParty(int $partyId): array
     {
         $sql = "SELECT pp.statement_id, pp.position
-            FROM party_positions pp
-            JOIN statements s ON s.id = pp.statement_id
+            FROM stemwijzer_party_positions pp
+            JOIN stemwijzer_statements s ON s.id = pp.statement_id
             WHERE s.is_active = 1 AND pp.party_id = :party_id";
 
         $rows = $this->DB->read($sql, ['party_id' => $partyId]) ?: [];
@@ -54,8 +54,8 @@ class PartiesRepository
     public function getPartyCoordinates(): array
     {
         $sql = "SELECT p.id, p.name, p.short_name, p.logo_path, c.axis_id, c.coordinate
-            FROM parties p
-            LEFT JOIN v_party_coordinates c ON c.party_id = p.id
+            FROM stemwijzer_parties p
+            LEFT JOIN stemwijzer_v_party_coordinates c ON c.party_id = p.id
             WHERE p.is_active = 1
             ORDER BY p.sort_order, p.id";
 

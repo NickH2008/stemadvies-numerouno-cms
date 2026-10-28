@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Partijen | Stemadvies</title>
-    <link rel="stylesheet" href="/parties/css/main.css">
-    <link rel="stylesheet" href="/admin/css/partijen.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/main.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/admin/css/partijen.css">
 </head>
 
 <body class="parties-view">
@@ -44,7 +44,7 @@
                     $websiteLabel = preg_replace('/^https?:\/\//i', '', $website);
                     $websiteHref = $website === '' ? '' : (preg_match('/^https?:\/\//i', $website) ? $website : 'https://' . $website);
                     $logoPath = trim((string) ($party['logo_path'] ?? ''));
-                    $logoUrl = $logoPath === '' ? '' : '/admin/' . preg_replace('#^(?:\./)+#', '', $logoPath);
+                    $logoUrl = $logoPath === '' ? '' : BASE_PATH . '/admin/' . preg_replace('#^(?:\./)+#', '', $logoPath);
                     ?>
                     <article class="party-card" data-party-id="<?= (int) ($party['id'] ?? 0) ?>" data-name="<?= htmlspecialchars(strtolower($name), ENT_QUOTES, 'UTF-8') ?>" data-website="<?= htmlspecialchars($websiteLabel, ENT_QUOTES, 'UTF-8') ?>" data-short-name="<?= htmlspecialchars($shortName, ENT_QUOTES, 'UTF-8') ?>" data-logo-path="<?= htmlspecialchars($logoPath, ENT_QUOTES, 'UTF-8') ?>" data-is-active="<?= (int) ($party['is_active'] ?? 1) ?>" data-sort-order="<?= (int) ($party['sort_order'] ?? 0) ?>">
                         <div class="party-logo">
@@ -109,7 +109,8 @@
         </form>
     </dialog>
 
-    <script src="/admin/js/Partijen.js"></script>
+    <script>const BASE_PATH = <?= json_encode(BASE_PATH) ?>;</script>
+    <script src="<?= BASE_PATH ?>/admin/js/Partijen.js"></script>
 </body>
 
 </html>

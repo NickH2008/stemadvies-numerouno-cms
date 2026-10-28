@@ -8,8 +8,8 @@ $e = fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $e($party['name']) ?> | Standpunten</title>
 
-    <link rel="stylesheet" href="/parties/css/main.css">
-    <link rel="stylesheet" href="/parties/css/partij_standpunten.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/main.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/parties/css/partij_standpunten.css">
 </head>
 <body class="party-home">
 
@@ -33,7 +33,7 @@ $e = fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
         <p>Er zijn momenteel geen actieve stellingen.</p>
     <?php else: ?>
 
-        <form action="/partij/standpunten" method="post">
+        <form action="<?= BASE_PATH ?>/partij/standpunten" method="post">
             <input type="hidden" name="csrf_token" value="<?= $e($csrfToken) ?>">
 
             <div class="position-list">

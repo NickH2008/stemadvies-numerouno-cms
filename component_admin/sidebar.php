@@ -1,6 +1,6 @@
 <?php
 $sb_app_name = 'Stemadvies';
-$sb_logo_path = '/admin/assets/logo.png';
+$sb_logo_path = BASE_PATH . '/admin/assets/logo.png';
 $sb_logout = '/login.php';
 
 $sb_items = [
@@ -66,7 +66,7 @@ function sb_icon(string $name): string
         <div class="sb-section">Beheeromgeving</div>
 
         <?php foreach ($sb_items as $label => [$file, $icon]): ?>
-            <a class="sb-link<?= $sb_current === $file ? ' is-active' : '' ?>" href="<?= htmlspecialchars($file) ?>" data-icon="<?= $icon ?>"
+            <a class="sb-link<?= $sb_current === $file ? ' is-active' : '' ?>" href="<?= htmlspecialchars(BASE_PATH . $file) ?>" data-icon="<?= $icon ?>"
                 <?= $sb_current === $file ? 'aria-current="page"' : '' ?>>
                 <?= sb_icon($icon) ?>
                 <span><?= htmlspecialchars($label) ?></span>
@@ -81,7 +81,7 @@ function sb_icon(string $name): string
             <div class="sb-user-name"><?= htmlspecialchars($_username) ?></div>
         </div>
 
-        <a class="sb-logout" href="/logout" aria-label="Uitloggen" title="Uitloggen">
+        <a class="sb-logout" href="<?= BASE_PATH ?>/logout" aria-label="Uitloggen" title="Uitloggen">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>

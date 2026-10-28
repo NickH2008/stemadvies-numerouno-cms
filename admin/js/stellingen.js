@@ -9,7 +9,7 @@ const searchInput = document.querySelector('#statement-search');
 const dialogTitle = document.querySelector('#dialog-title');
 const saveButton = document.querySelector('#save-statement');
 
-const apiUrl = '/admin/api/statements';
+const apiUrl = BASE_PATH + '/admin/api/statements';
 let editingId = null;
 
 async function requestStatement(url, method, payload) {
