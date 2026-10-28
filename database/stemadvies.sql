@@ -4,12 +4,6 @@
 -- No voter data is stored: answers are calculated on the fly.
 -- =====================================================================
 
-DROP DATABASE IF EXISTS stemadvies;
-CREATE DATABASE stemadvies
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-USE stemadvies;
-
 -- ---------------------------------------------------------------------
 -- Lookup tables
 -- ---------------------------------------------------------------------
