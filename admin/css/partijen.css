@@ -329,6 +329,59 @@ body.parties-view {
     color: var(--text-muted);
 }
 
+.logo-upload .ph-file.logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    margin-bottom: 6px;
+    padding: 0 14px;
+    border: 1px dashed #3a3c5e;
+    border-radius: 7px;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logo-upload .ph-file.logo:hover {
+    border-color: var(--accent);
+}
+
+.logo-upload .ph-file.logo input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.logo-upload small {
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.logo-preview {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.logo-preview img {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    object-fit: contain;
+}
+
 .active-field {
     display: flex;
     align-items: flex-start;

@@ -16,6 +16,7 @@ class AdminPartiesController
         $router->get('/admin/api/parties', [$this, 'index']);
         $router->get('/admin/api/parties/{id}', [$this, 'show']);
         $router->post('/admin/api/parties', [$this, 'store']);
+        $router->post('/admin/api/parties/{id}', [$this, 'update']);
         $router->put('/admin/api/parties/{id}', [$this, 'update']);
         $router->delete('/admin/api/parties/{id}', [$this, 'destroy']);
     }
@@ -44,14 +45,30 @@ class AdminPartiesController
 
     public function store(): void
     {
-        $input = $this->readJson();
-        if ($input === null || $this->partiesService->normalizeParty($input) === null) {
+        $input = $this->readInput();
+        if ($input === null) {
+            $this->respond(['success' => false, 'message' => 'Controleer de partijnaam, afkorting en overige velden.'], 422);
+            return;
+        }
+
+        $upload = $this->partiesService->storeLogoUpload($_FILES['logo'] ?? null);
+        if ($upload['error'] !== null) {
+            $this->respond(['success' => false, 'message' => $upload['error']], 422);
+            return;
+        }
+        if ($upload['path'] !== null) {
+            $input['logo_path'] = $upload['path'];
+        }
+
+        if ($this->partiesService->normalizeParty($input) === null) {
+            $this->partiesService->removeUploadedLogo($upload['path']);
             $this->respond(['success' => false, 'message' => 'Controleer de partijnaam, afkorting en overige velden.'], 422);
             return;
         }
 
         $id = $this->partiesService->createParty($input);
         if ($id === false) {
+            $this->partiesService->removeUploadedLogo($upload['path']);
             $this->respond(['success' => false, 'message' => 'Partij opslaan is niet gelukt.'], 500);
             return;
         }
@@ -62,17 +79,40 @@ class AdminPartiesController
     public function update(string $id): void
     {
         $partyId = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-        $input = $this->readJson();
-        if ($partyId === false || $input === null || $this->partiesService->normalizeParty($input) === null) {
+        $input = $this->readInput();
+        if ($partyId === false || $input === null) {
+            $this->respond(['success' => false, 'message' => 'Controleer het partij-ID en de partijgegevens.'], 422);
+            return;
+        }
+
+        $currentParty = $this->partiesService->getParty($partyId);
+        if ($currentParty === null) {
+            $this->respond(['success' => false, 'message' => 'Partij niet gevonden.'], 404);
+            return;
+        }
+
+        $upload = $this->partiesService->storeLogoUpload($_FILES['logo'] ?? null);
+        if ($upload['error'] !== null) {
+            $this->respond(['success' => false, 'message' => $upload['error']], 422);
+            return;
+        }
+        $input['logo_path'] = $upload['path'] ?? ($input['logo_path'] ?? $currentParty['logo_path']);
+
+        if ($this->partiesService->normalizeParty($input) === null) {
+            $this->partiesService->removeUploadedLogo($upload['path']);
             $this->respond(['success' => false, 'message' => 'Controleer het partij-ID en de partijgegevens.'], 422);
             return;
         }
 
         if (!$this->partiesService->updateParty($partyId, $input)) {
+            $this->partiesService->removeUploadedLogo($upload['path']);
             $this->respond(['success' => false, 'message' => 'Partij niet gevonden of wijzigen is niet gelukt.'], 404);
             return;
         }
 
+        if ($upload['path'] !== null) {
+            $this->partiesService->removeUploadedLogo($currentParty['logo_path'] ?? null);
+        }
         $this->respond(['success' => true, 'data' => $this->partiesService->getParty($partyId)]);
     }
 
@@ -92,8 +132,12 @@ class AdminPartiesController
         $this->respond(['success' => true]);
     }
 
-    private function readJson(): ?array
+    private function readInput(): ?array
     {
+        if (str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'multipart/form-data')) {
+            return $_POST;
+        }
+
         $data = json_decode(file_get_contents('php://input'), true);
         return is_array($data) ? $data : null;
     }

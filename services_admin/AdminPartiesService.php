@@ -6,6 +6,15 @@ use repositories_admin\AdminPartiesRepository;
 
 class AdminPartiesService
 {
+    private const LOGO_DIR = __DIR__ . '/../admin/assets/partijen/';
+    private const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+    private const LOGO_TYPES = [
+        'image/png' => 'png',
+        'image/jpeg' => 'jpg',
+        'image/webp' => 'webp',
+        'image/gif' => 'gif',
+    ];
+
     private AdminPartiesRepository $partiesRepository;
 
     public function __construct()
@@ -21,6 +30,67 @@ class AdminPartiesService
     public function getParty(int $id): ?array
     {
         return $this->partiesRepository->getById($id);
+    }
+
+    /**
+     * @return array{path: ?string, error: ?string}
+     */
+    public function storeLogoUpload(?array $file): array
+    {
+        if ($file === null || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            return ['path' => null, 'error' => null];
+        }
+
+        if (
+            ($file['error'] ?? null) === UPLOAD_ERR_INI_SIZE ||
+            ($file['error'] ?? null) === UPLOAD_ERR_FORM_SIZE ||
+            (int) ($file['size'] ?? 0) > self::LOGO_MAX_BYTES
+        ) {
+            return ['path' => null, 'error' => 'Het logo mag maximaal 2 MB groot zijn.'];
+        }
+
+        $temporaryPath = $file['tmp_name'] ?? '';
+        if (
+            ($file['error'] ?? null) !== UPLOAD_ERR_OK ||
+            !is_string($temporaryPath) ||
+            !is_uploaded_file($temporaryPath)
+        ) {
+            return ['path' => null, 'error' => 'Logo uploaden is niet gelukt. Probeer het opnieuw.'];
+        }
+
+        $mimeType = (new \finfo(FILEINFO_MIME_TYPE))->file($temporaryPath);
+        $extension = self::LOGO_TYPES[$mimeType] ?? null;
+        if ($extension === null || getimagesize($temporaryPath) === false) {
+            return ['path' => null, 'error' => 'Upload een PNG-, JPG-, WEBP- of GIF-afbeelding.'];
+        }
+
+        if (!is_dir(self::LOGO_DIR) && !mkdir(self::LOGO_DIR, 0775, true)) {
+            return ['path' => null, 'error' => 'De map voor partijlogo’s kon niet worden aangemaakt.'];
+        }
+
+        $fileName = 'admin-party-' . bin2hex(random_bytes(8)) . '.' . $extension;
+        if (!move_uploaded_file($temporaryPath, self::LOGO_DIR . $fileName)) {
+            return ['path' => null, 'error' => 'Logo opslaan is niet gelukt. Probeer het opnieuw.'];
+        }
+
+        return ['path' => './assets/partijen/' . $fileName, 'error' => null];
+    }
+
+    public function removeUploadedLogo(?string $logoPath): void
+    {
+        if ($logoPath === null || !str_starts_with($logoPath, './assets/partijen/')) {
+            return;
+        }
+
+        $fileName = basename((string) $logoPath);
+        if (!preg_match('/^(?:admin-party-[0-9a-f]{16}|party-[1-9][0-9]*-[0-9a-f]{12})\.(?:png|jpg|webp|gif)$/', $fileName)) {
+            return;
+        }
+
+        $filePath = self::LOGO_DIR . $fileName;
+        if (is_file($filePath) && !unlink($filePath)) {
+            error_log('Unable to remove uploaded party logo: ' . $filePath);
+        }
     }
 
     public function normalizeParty(array $input): ?array
