@@ -348,6 +348,60 @@ dialog::backdrop {
     color: var(--text-primary);
 }
 
+
+/* Acties voor iedere stelling */
+
+.statement-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    margin-left: auto;
+}
+
+.statement-actions button {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+
+.statement-edit {
+    color: var(--text-primary);
+    background: var(--bg-surface-alt);
+}
+
+.statement-edit:hover {
+    background: var(--border);
+}
+
+.statement-delete {
+    color: #f87171;
+    background: transparent;
+    border-color: rgba(248, 113, 113, .35) !important;
+}
+
+.statement-delete:hover {
+    background: rgba(248, 113, 113, .12);
+}
+
+@media (max-width: 600px) {
+    .statement-card {
+        flex-wrap: wrap;
+    }
+
+    .statement-actions {
+        width: 100%;
+        margin-left: 46px;
+    }
+}
+
+
 @media (max-width: 420px) {
     .field-row {
         grid-template-columns: 1fr;

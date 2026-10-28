@@ -16,7 +16,9 @@ class AdminStatementsRepository
     public function getById(int $id): ?array
     {
         $statements = $this->database->read(
-            'SELECT s.id, s.category_id, s.axis_id, s.axis_dir, s.weight, s.text, s.is_active, s.sort_order, c.name AS category_name
+            'SELECT s.id, s.category_id, s.axis_id, s.axis_dir,
+                    s.weight, s.text, s.is_active, s.sort_order,
+                    c.name AS category_name
              FROM statements s
              JOIN categories c ON c.id = s.category_id
              WHERE s.id = :id',
@@ -28,33 +30,78 @@ class AdminStatementsRepository
 
     public function getCategories(): array
     {
-        return $this->database->read('SELECT id, name FROM categories ORDER BY name');
+        return $this->database->read(
+            'SELECT id, name FROM categories ORDER BY name'
+        );
     }
 
     public function getAxes(): array
     {
-        return $this->database->read('SELECT id, name, label_min, label_max FROM axes ORDER BY id');
+        return $this->database->read(
+            'SELECT id, name, label_min, label_max FROM axes ORDER BY id'
+        );
     }
 
     public function categoryExists(int $id): bool
     {
-        return $this->database->read('SELECT id FROM categories WHERE id = :id', ['id' => $id]) !== [];
+        return $this->database->read(
+                'SELECT id FROM categories WHERE id = :id',
+                ['id' => $id]
+            ) !== [];
     }
 
     public function axisExists(int $id): bool
     {
-        return $this->database->read('SELECT id FROM axes WHERE id = :id', ['id' => $id]) !== [];
+        return $this->database->read(
+                'SELECT id FROM axes WHERE id = :id',
+                ['id' => $id]
+            ) !== [];
     }
 
     public function create(array $statement): string|false
     {
         $saved = $this->database->save(
-            'INSERT INTO statements (category_id, axis_id, axis_dir, weight, text, is_active, sort_order)
-             SELECT :category_id, :axis_id, :axis_dir, :weight, :text, :is_active, COALESCE(MAX(sort_order), 0) + 1
+            'INSERT INTO statements
+                (category_id, axis_id, axis_dir, weight, text, is_active, sort_order)
+             SELECT :category_id, :axis_id, :axis_dir, :weight, :text, :is_active,
+                    COALESCE(MAX(sort_order), 0) + 1
              FROM statements',
             $statement
         );
 
         return $saved ? $this->database->lastInsertId() : false;
+    }
+
+    public function update(int $id, array $statement): bool
+    {
+        if ($this->getById($id) === null) {
+            return false;
+        }
+
+        $statement['id'] = $id;
+
+        return $this->database->save(
+            'UPDATE statements
+             SET category_id = :category_id,
+                 axis_id = :axis_id,
+                 axis_dir = :axis_dir,
+                 weight = :weight,
+                 text = :text,
+                 is_active = :is_active
+             WHERE id = :id',
+            $statement
+        );
+    }
+
+    public function delete(int $id): bool
+    {
+        if ($this->getById($id) === null) {
+            return false;
+        }
+
+        return $this->database->save(
+            'DELETE FROM statements WHERE id = :id',
+            ['id' => $id]
+        );
     }
 }

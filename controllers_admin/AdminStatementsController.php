@@ -14,6 +14,12 @@ class AdminStatementsController
         $this->statementsService = new AdminStatementsService();
 
         $router->post('/admin/api/statements', [$this, 'store']);
+
+        $router->get('/admin/api/statements/{id}', [$this, 'show']);
+
+        $router->put('/admin/api/statements/{id}', [$this, 'update']);
+
+        $router->delete('/admin/api/statements/{id}', [$this, 'destroy']);
     }
 
     public function store(): void
@@ -30,7 +36,74 @@ class AdminStatementsController
             return;
         }
 
-        $this->respond(['success' => true, 'data' => $this->statementsService->getStatement((int) $id)], 201);
+        $this->respond(['success' => true, 'data' => $this->statementsService->getStatement((int)$id)], 201);
+    }
+
+    public function show(int $id): void
+    {
+        $statement = $this->statementsService->getStatement($id);
+
+        if ($statement === null || $statement === false) {
+            $this->respond([
+                'success' => false,
+                'message' => 'Stelling niet gevonden.'
+            ], 404);
+            return;
+        }
+
+        $this->respond([
+            'success' => true,
+            'data' => $statement
+        ]);
+    }
+
+    public function update(int $id): void
+    {
+        $input = $this->readJson();
+
+        if (
+            $input === null ||
+            $this->statementsService->normalizeStatement($input) === null
+        ) {
+            $this->respond([
+                'success' => false,
+                'message' => 'Controleer de stelling, categorie, as en weging.'
+            ], 422);
+            return;
+        }
+
+        $updated = $this->statementsService->updateStatement($id, $input);
+
+        if (!$updated) {
+            $this->respond([
+                'success' => false,
+                'message' => 'Stelling bijwerken is niet gelukt.'
+            ], 500);
+            return;
+        }
+
+        $this->respond([
+            'success' => true,
+            'data' => $this->statementsService->getStatement($id)
+        ]);
+    }
+
+    public function destroy(int $id): void
+    {
+        $deleted = $this->statementsService->deleteStatement($id);
+
+        if (!$deleted) {
+            $this->respond([
+                'success' => false,
+                'message' => 'Stelling verwijderen is niet gelukt.'
+            ], 500);
+            return;
+        }
+
+        $this->respond([
+            'success' => true,
+            'message' => 'Stelling verwijderd.'
+        ]);
     }
 
     private function readJson(): ?array

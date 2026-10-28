@@ -67,7 +67,7 @@ class AdminStatementsService
             'axis_dir' => $axisDir,
             'weight' => round($weight, 1),
             'text' => $text,
-            'is_active' => (int) $isActive,
+            'is_active' => (int)$isActive,
         ];
     }
 
@@ -84,4 +84,31 @@ class AdminStatementsService
 
         return $this->statementsRepository->create($statement);
     }
+
+
+    public function updateStatement(int $id, array $input): bool
+    {
+        $statement = $this->normalizeStatement($input);
+
+        if (
+            $statement === null ||
+            $this->statementsRepository->getById($id) === null ||
+            !$this->statementsRepository->categoryExists($statement['category_id']) ||
+            !$this->statementsRepository->axisExists($statement['axis_id'])
+        ) {
+            return false;
+        }
+
+        return $this->statementsRepository->update($id, $statement);
+    }
+
+    public function deleteStatement(int $id): bool
+    {
+        if ($this->statementsRepository->getById($id) === null) {
+            return false;
+        }
+
+        return $this->statementsRepository->delete($id);
+    }
+
 }

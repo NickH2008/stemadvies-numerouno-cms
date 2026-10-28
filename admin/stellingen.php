@@ -38,18 +38,45 @@
         </div>
 
         <div class="statement-list" id="statement-list">
+
             <?php foreach (($statements ?? []) as $index => $statement): ?>
-                <article class="statement-card" data-statement-id="<?= (int) ($statement['id'] ?? 0) ?>">
+                <article class="statement-card" data-statement-id="<?= (int)($statement['id'] ?? 0) ?>">
                     <span class="statement-number"><?= $index + 1 ?></span>
+
                     <div class="statement-info">
-                        <span class="statement-category"><?= htmlspecialchars((string) ($statement['category_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
-                        <p class="statement-text"><?= htmlspecialchars((string) ($statement['text'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
+            <span class="statement-category">
+                <?= htmlspecialchars(
+                    (string)($statement['category_name'] ?? ''),
+                    ENT_QUOTES,
+                    'UTF-8') ?>
+            </span>
+
+                        <p class="statement-text">
+                            <?= htmlspecialchars(
+                                (string)($statement['text'] ?? ''),
+                                ENT_QUOTES,
+                                'UTF-8') ?>
+                        </p>
                     </div>
+
                     <?php if (empty($statement['is_active'])): ?>
                         <span class="statement-inactive">Inactief</span>
                     <?php endif; ?>
+
+                    <div class="statement-actions">
+                        <button type="button" class="statement-edit" data-action="edit"
+                                data-id="<?= (int)($statement['id'] ?? 0) ?>">
+                            Bewerken
+                        </button>
+
+                        <button type="button" class="statement-delete" data-action="delete"
+                                data-id="<?= (int)($statement['id'] ?? 0) ?>">
+                            Verwijderen
+                        </button>
+                    </div>
                 </article>
             <?php endforeach; ?>
+
         </div>
 
         <p class="empty-state" id="empty-state" <?= empty($statements) ? '' : 'hidden' ?>>Geen stellingen gevonden.</p>
@@ -67,14 +94,15 @@
         </div>
         <div class="form-fields">
             <label class="field">Stelling
-                <textarea name="text" required maxlength="500" rows="3" placeholder="Bijv. Er moeten meer sociale huurwoningen komen."></textarea>
+                <textarea name="text" required maxlength="500" rows="3"
+                          placeholder="Bijv. Er moeten meer sociale huurwoningen komen."></textarea>
             </label>
             <div class="field-row">
                 <label class="field">Categorie
                     <select name="category_id" required>
                         <option value="" disabled selected>Kies een categorie</option>
                         <?php foreach (($categories ?? []) as $category): ?>
-                            <option value="<?= (int) $category['id'] ?>"><?= htmlspecialchars((string) $category['name'], ENT_QUOTES, 'UTF-8') ?></option>
+                            <option value="<?= (int)$category['id'] ?>"><?= htmlspecialchars((string)$category['name'], ENT_QUOTES, 'UTF-8') ?></option>
                         <?php endforeach; ?>
                     </select>
                 </label>
@@ -82,9 +110,9 @@
                     <select name="axis_id" id="axis-select" required>
                         <option value="" disabled selected>Kies een as</option>
                         <?php foreach (($axes ?? []) as $axis): ?>
-                            <option value="<?= (int) $axis['id'] ?>"
-                                    data-label-min="<?= htmlspecialchars((string) $axis['label_min'], ENT_QUOTES, 'UTF-8') ?>"
-                                    data-label-max="<?= htmlspecialchars((string) $axis['label_max'], ENT_QUOTES, 'UTF-8') ?>">
+                            <option value="<?= (int)$axis['id'] ?>"
+                                    data-label-min="<?= htmlspecialchars((string)$axis['label_min'], ENT_QUOTES, 'UTF-8') ?>"
+                                    data-label-max="<?= htmlspecialchars((string)$axis['label_max'], ENT_QUOTES, 'UTF-8') ?>">
                                 <?= htmlspecialchars($axis['label_min'] . ' – ' . $axis['label_max'], ENT_QUOTES, 'UTF-8') ?>
                             </option>
                         <?php endforeach; ?>
@@ -109,7 +137,7 @@
         </div>
         <div class="dialog-actions">
             <button class="button button-secondary" type="button" data-close>Annuleren</button>
-            <button class="button button-primary" type="submit">Stelling aanmaken</button>
+            <button class="button button-primary" id="save-statement" type="submit">Stelling aanmaken</button>
         </div>
     </form>
 </dialog>
