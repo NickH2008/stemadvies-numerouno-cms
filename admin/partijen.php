@@ -88,7 +88,15 @@
                     <label class="field">Afkorting<input name="short" required maxlength="20" placeholder="Bijv. NP"></label>
                     <label class="field">Website<input name="website" type="text" maxlength="255" placeholder="www.partij.nl"></label>
                 </div>
-                <label class="field">Logo-pad<input name="logo_path" type="text" maxlength="255" placeholder="./assets/partijen/logo.png"></label>
+                <label class="field logo-upload">
+                    Logo uploaden
+                    <span class="ph-file logo">
+                        <input name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                        <span>Kies afbeelding</span>
+                    </span>
+                    <small>PNG, JPG, WEBP of GIF · maximaal 2 MB. Laat leeg om het huidige logo te behouden.</small>
+                    <span class="logo-preview" id="logo-preview" aria-live="polite"></span>
+                </label>
                 <label class="active-field">
                     <input name="is_active" type="checkbox" checked>
                     <span><strong>Is actief</strong><small>Deze partij is zichtbaar in de beheeromgeving.</small></span>

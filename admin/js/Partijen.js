@@ -4,8 +4,10 @@ const form = document.querySelector('#party-form');
 const search = document.querySelector('#party-search');
 const count = document.querySelector('#party-count');
 const emptyState = document.querySelector('#empty-state');
+const logoPreview = document.querySelector('#logo-preview');
 const apiUrl = '/admin/api/parties';
 let editingCard = null;
+let previewObjectUrl = null;
 
 function partyLogoUrl(path) {
     const logoPath = (path || '').trim();
@@ -17,8 +19,8 @@ function partyLogoUrl(path) {
 async function requestParty(url, method, payload) {
     const response = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
-        body: payload ? JSON.stringify(payload) : undefined,
+        headers: payload instanceof FormData ? undefined : { 'Content-Type': 'application/json' },
+        body: payload instanceof FormData ? payload : payload ? JSON.stringify(payload) : undefined,
     });
     const result = await response.json();
     if (!response.ok || !result.success) {
@@ -82,16 +84,42 @@ function openDialog(card = null) {
         ? 'Pas de gegevens van deze partij aan.'
         : 'Voeg een partij toe aan de beheeromgeving.';
     document.querySelector('#save-party').textContent = card ? 'Wijzigingen opslaan' : 'Partij aanmaken';
+    renderLogoPreview(card?.dataset.logoPath ? partyLogoUrl(card.dataset.logoPath) : '', card?.dataset.shortName || 'Geen logo gekozen');
     if (card) {
         form.elements.name.value = card.querySelector('.party-name').textContent;
         form.elements.short.value = card.dataset.shortName;
         form.elements.website.value = card.dataset.website;
-        form.elements.logo_path.value = card.dataset.logoPath || '';
         form.elements.is_active.checked = card.dataset.isActive !== '0';
     }
     dialog.showModal();
     form.elements.name.focus();
 }
+
+function renderLogoPreview(src, fallbackText, isObjectUrl = false) {
+    if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+    }
+    if (!src) {
+        logoPreview.textContent = fallbackText;
+        return;
+    }
+    if (isObjectUrl) previewObjectUrl = src;
+    const image = document.createElement('img');
+    image.src = src;
+    image.alt = 'Voorbeeld van het partijlogo';
+    logoPreview.replaceChildren(image);
+}
+
+form.elements.logo.addEventListener('change', () => {
+    const file = form.elements.logo.files[0];
+    if (!file) {
+        renderLogoPreview(editingCard?.dataset.logoPath ? partyLogoUrl(editingCard.dataset.logoPath) : '', editingCard?.dataset.shortName || 'Geen logo gekozen');
+        return;
+    }
+
+    renderLogoPreview(URL.createObjectURL(file), file.name, true);
+});
 
 function makeCard(party) {
     const card = document.createElement('article');
@@ -155,20 +183,22 @@ document.querySelectorAll('[data-close]').forEach((button) => button.addEventLis
 dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
 });
+dialog.addEventListener('close', () => {
+    renderLogoPreview('', 'Geen logo gekozen');
+});
 form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const payload = {
-        name: form.elements.name.value.trim(),
-        short_name: form.elements.short.value.trim(),
-        website: form.elements.website.value.trim().replace(/^https?:\/\//i, '').replace(/\/$/, ''),
-        logo_path: form.elements.logo_path.value.trim(),
-        is_active: form.elements.is_active.checked ? 1 : 0,
-        sort_order: editingCard?.dataset.sortOrder || 0,
-    };
+    const payload = new FormData();
+    payload.append('name', form.elements.name.value.trim());
+    payload.append('short_name', form.elements.short.value.trim());
+    payload.append('website', form.elements.website.value.trim().replace(/^https?:\/\//i, '').replace(/\/$/, ''));
+    payload.append('is_active', form.elements.is_active.checked ? '1' : '0');
+    payload.append('sort_order', editingCard?.dataset.sortOrder || '0');
+    if (form.elements.logo.files[0]) payload.append('logo', form.elements.logo.files[0]);
 
     try {
         if (editingCard) {
-            const party = await requestParty(`${apiUrl}/${encodeURIComponent(editingCard.dataset.partyId)}`, 'PUT', payload);
+            const party = await requestParty(`${apiUrl}/${encodeURIComponent(editingCard.dataset.partyId)}`, 'POST', payload);
             updatePartyCard(editingCard, party);
         } else {
             const party = await requestParty(apiUrl, 'POST', payload);
