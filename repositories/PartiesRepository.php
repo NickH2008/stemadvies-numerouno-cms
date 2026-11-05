@@ -55,7 +55,16 @@ class PartiesRepository
     {
         $sql = "SELECT p.id, p.name, p.short_name, p.logo_path, c.axis_id, c.coordinate
             FROM stemwijzer_parties p
-            LEFT JOIN stemwijzer_v_party_coordinates c ON c.party_id = p.id
+            LEFT JOIN (
+                SELECT
+                    pp.party_id,
+                    s.axis_id,
+                    SUM(pp.position * s.axis_dir * s.weight) / SUM(s.weight) AS coordinate
+                FROM stemwijzer_party_positions pp
+                JOIN stemwijzer_statements s ON s.id = pp.statement_id
+                WHERE s.is_active = 1
+                GROUP BY pp.party_id, s.axis_id
+            ) c ON c.party_id = p.id
             WHERE p.is_active = 1
             ORDER BY p.sort_order, p.id";
 
