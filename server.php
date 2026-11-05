@@ -7,5 +7,7 @@ if (is_file($file)) {
     return false;
 }
 
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+
 // Otherwise route through index.php
 require __DIR__ . '/index.php';

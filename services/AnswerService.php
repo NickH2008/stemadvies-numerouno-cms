@@ -22,11 +22,13 @@ class AnswerService
 
     private $partiesRepository;
     private $statementRepo;
+    private StatisticsService $statisticsService;
 
     public function __construct()
     {
         $this->partiesRepository = new PartiesRepository();
         $this->statementRepo     = new StatementsRepository();
+        $this->statisticsService = new StatisticsService();
     }
 
     /**
@@ -97,11 +99,25 @@ class AnswerService
         // 3. Sort by match percentage, highest first.
         usort($results, fn($a, $b) => $b['match_pct'] <=> $a['match_pct']);
 
+        $quadrant = $this->quadrantLabel($x, $y);
+        $topPartyId = !empty($results) ? (int)$results[0]['id'] : null;
+
+        // Store anonymous results and answers for aggregated statistics
+        try {
+            $this->statisticsService->saveSubmission($x, $y, $quadrant['label'] ?? null, $topPartyId, $answers);
+        } catch (\Throwable $e) {
+            // Logging or graceful continuation so user result is never blocked
+            error_log('Failed saving anonymous submission: ' . $e->getMessage());
+        }
+
+        $average = $this->statisticsService->getAverageCoordinates();
+
         return [
             'x'        => round($x, 3),
             'y'        => round($y, 3),
-            'quadrant' => $this->quadrantLabel($x, $y),
+            'quadrant' => $quadrant,
             'parties'  => $results,
+            'average'  => $average,
         ];
     }
 

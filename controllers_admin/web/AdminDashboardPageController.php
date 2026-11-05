@@ -5,6 +5,7 @@ use repositories_admin\AdminDashboardRepository;
 use services\CategoriesService;
 use services\PartiesService;
 use services\StatementsService;
+use services\StatisticsService;
 
 class AdminDashboardPageController
 {
@@ -41,6 +42,7 @@ class AdminDashboardPageController
         $partyCount = count($parties);
         $statementCount = count($statements);
         $positionCount = (new AdminDashboardRepository())->getPositionCount();
+        $submissionCount = ((new StatisticsService())->getAverageCoordinates())['total'] ?? 0;
         $recentStatements = array_slice($statements, 0, 5);
 
         include __DIR__ . '/../../admin/admin-dashboard.php';

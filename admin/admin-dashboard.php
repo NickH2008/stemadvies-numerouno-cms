@@ -2,6 +2,7 @@
 $partyCount = (int) ($partyCount ?? 0);
 $statementCount = (int) ($statementCount ?? 0);
 $positionCount = (int) ($positionCount ?? 0);
+$submissionCount = (int) ($submissionCount ?? 0);
 $categoryNames = (array) ($categoryNames ?? []);
 $recentStatements = (array) ($recentStatements ?? []);
 ?>
@@ -45,6 +46,13 @@ $recentStatements = (array) ($recentStatements ?? []);
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.5 2.5 6.3 9 9.5-6.5 3.2-8.3 5-9 9.5C11.3 17 9.5 15.2 3 12c6.5-3.2 8.3-5 9-9.5Z"/></svg>
             </span>
             <span class="stat-copy"><strong><?= number_format($positionCount) ?></strong><span>Standpunten</span></span>
+            <span class="stat-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="stat-card" href="<?= BASE_PATH ?>/admin/statistieken">
+            <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            </span>
+            <span class="stat-copy"><strong><?= number_format($submissionCount) ?></strong><span>Ingevulde adviezen</span></span>
             <span class="stat-arrow" aria-hidden="true">&rarr;</span>
         </a>
     </section>

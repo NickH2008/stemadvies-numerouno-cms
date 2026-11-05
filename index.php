@@ -1,8 +1,14 @@
 <?php
 
-// Submap waarin de app draait (bijv. '/stemadvies-numerouno-cms'), leeg als hij in de webroot staat
-$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
-define('BASE_PATH', $basePath === '.' ? '' : $basePath);
+// Submap waarin de app draait (bijv. '/stemadvies-numerouno-cms'), leeg als hij in de webroot of via CLI server draait
+$basePath = '';
+if (php_sapi_name() !== 'cli-server') {
+    $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+    if ($scriptDir !== '' && $scriptDir !== '.') {
+        $basePath = $scriptDir;
+    }
+}
+define('BASE_PATH', $basePath);
 
 // Haal de submap van de URI af zodat de router met paden als '/login' blijft werken
 if (BASE_PATH !== '' && str_starts_with($_SERVER['REQUEST_URI'] ?? '', BASE_PATH)) {

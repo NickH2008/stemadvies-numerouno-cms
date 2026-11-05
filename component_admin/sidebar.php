@@ -5,6 +5,7 @@ $sb_logout = '/login.php';
 
 $sb_items = [
     'Dashboard' => ['/admin/admin-dashboard', 'grid'],
+    'Statistieken' => ['/admin/statistieken', 'chart'],
     'Partijen' => ['/admin/partijen', 'flag'],
     'Stellingen' => ['/admin/stellingen', 'list'],
     'Standpunten' => ['/admin/standpunten', 'spark'],
@@ -39,6 +40,9 @@ function sb_icon(string $name): string
 
         case 'key':
             return "<svg $s><circle cx='8' cy='15' r='4' fill='currentColor'/><path d='M11 12l9-9M16 7l3 3'/></svg>";
+
+        case 'chart':
+            return "<svg $s><path d='M3 3v18h18'/><path d='M18 17V9'/><path d='M13 17V5'/><path d='M8 17v-3'/></svg>";
     }
 
     return '';

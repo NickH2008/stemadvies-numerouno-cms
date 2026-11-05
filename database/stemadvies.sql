@@ -90,6 +90,33 @@ CREATE TABLE stemwijzer_party_positions (
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
+-- Anonymous submissions & statistics
+-- No personal or demographic data is stored; only anonymous answers and
+-- resulting compass coordinates to calculate aggregated averages and statistics.
+-- ---------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS stemwijzer_submissions (
+  id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  x_coordinate DECIMAL(6,3) NOT NULL,
+  y_coordinate DECIMAL(6,3) NOT NULL,
+  quadrant     VARCHAR(50)  NULL,
+  top_party_id INT UNSIGNED NULL,
+  created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_sub_party FOREIGN KEY (top_party_id) REFERENCES stemwijzer_parties(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS stemwijzer_submission_answers (
+  id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  submission_id INT UNSIGNED NOT NULL,
+  statement_id  INT UNSIGNED NOT NULL,
+  answer        TINYINT      NOT NULL,
+  CONSTRAINT fk_sub_ans_sub  FOREIGN KEY (submission_id) REFERENCES stemwijzer_submissions(id) ON DELETE CASCADE,
+  CONSTRAINT fk_sub_ans_stmt FOREIGN KEY (statement_id)  REFERENCES stemwijzer_statements(id)  ON DELETE CASCADE,
+  INDEX idx_sub_ans_stmt (statement_id),
+  INDEX idx_sub_ans_sub (submission_id)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
 -- View: party coordinates on the political compass (-1 .. +1 per axis).
 -- Same formula the app uses for the user's answers.
 -- ---------------------------------------------------------------------
