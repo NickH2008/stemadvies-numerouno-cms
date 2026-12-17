@@ -10,42 +10,51 @@ Architecture:
 
 The application is divided into several components:
 
-controllers/ – Handles application requests and routing logic.
+    controllers/ – Handles application requests and routing logic.
 
-controllers_admin/ – Administration-related controllers.
+    controllers_admin/ – Administration-related controllers.
 
-controllers_parties/ – Controllers for political party-related functionality.
+    controllers_parties/ – Controllers for political party-related functionality.
 
-repositories/ – Handles data access.
+    repositories/ – Handles data access.
 
-repositories_admin/ – Administration data access.
+    repositories_admin/ – Administration data access.
 
-repositories_parties/ – Party-related data access.
+    repositories_parties/ – Party-related data access.
 
-services/ – Application logic.
+    services/ – Application logic.
 
-services_admin/ – Administration services.
+    services_admin/ – Administration services.
 
-services_parties/ – Party-related services.
+    services_parties/ – Party-related services.
+  
+    database/ – Database configuration and related files.
 
-database/ – Database configuration and related files.
+    admin/ – Administration interface.
 
-admin/ – Administration interface.
-
-parties/ – Party-related application components.
+    parties/ – Party-related application components.
 
 Technologies:
 
-PHP
+    PHP
 
-SQL
+    SQL
 
-HTML
+    HTML
 
-CSS
+    CSS
 
-JavaScript
+    JavaScript
 
-Development
+Development:
 
 This project gave me the opportunity to work with backend architecture, database integration, routing, and separating application responsibilities into reusable components.
+
+
+Made By:
+
+    Nick
+    Mohammed
+    Daan
+    Colin
+    Yoseph
